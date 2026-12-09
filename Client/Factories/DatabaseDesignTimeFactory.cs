@@ -1,8 +1,10 @@
+using System;
+using System.Reflection;
 using Infrastructure.Data;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Design;
 using Microsoft.Extensions.Configuration;
-
+using Microsoft.Extensions.Hosting;
 
 namespace Client.Factories;
 
@@ -10,17 +12,14 @@ public class DatabaseDesignTimeFactory : IDesignTimeDbContextFactory<CarsDbConte
 {
     public CarsDbContext CreateDbContext(string[] args)
     {
-        var configuration = new ConfigurationBuilder()
-            .AddUserSecrets<CarsDbContext>()
-            .Build();
+        var host = Host.CreateApplicationBuilder();
+        host.Configuration.AddUserSecrets(Assembly.GetExecutingAssembly());
 
-        var connectionString =
-            configuration.GetConnectionString("pgsql");
+        var connectionString = host.Configuration.GetConnectionString("pgsql");
 
-        var options = new DbContextOptionsBuilder<CarsDbContext>();
+        var builder = new DbContextOptionsBuilder<CarsDbContext>();
+        builder.UseNpgsql(connectionString);
 
-        options.UseNpgsql(connectionString);
-
-        return new CarsDbContext(options.Options);
+        return new CarsDbContext(builder.Options);
     }
 }
