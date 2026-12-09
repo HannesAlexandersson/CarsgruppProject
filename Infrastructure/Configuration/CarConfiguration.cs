@@ -13,12 +13,6 @@ public class CarConfiguration : IEntityTypeConfiguration<Car>
         builder.Property(p => p.Id)
             .HasColumnName("id");
 
-        builder.Property(p => p.Make)
-            .HasColumnName("make")
-            .HasMaxLength(80)
-            .IsUnicode(false)
-            .IsRequired();
-
         builder.Property(p => p.Model)
             .HasColumnName("model")
             .HasMaxLength(80)
