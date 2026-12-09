@@ -1,30 +1,110 @@
-<UserControl
-    xmlns="https://github.com/avaloniaui"
-    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:vm="using:Client.ViewModels"
-    x:Class="Client.Views.CustomersView"
-    x:DataType="vm:CustomersViewModel">
 
-<Design.DataContext>
-    <vm:CustomersViewModel></vm:CustomersViewModel>
-</Design.DataContext>
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:Client.ViewModels"
+             x:Class="Client.Views.CustomersView"
+             x:DataType="vm:CustomersViewModel"
+             mc:Ignorable="d">
+
+    <Design.DataContext>
+        <vm:CustomersViewModel />
+    </Design.DataContext>
 
     <StackPanel Margin="20" Spacing="10">
 
-        <TextBlock Text="Customers"
-                   FontSize="24"/>
+        <!-- Page title -->
+        <TextBlock Classes="pageTitle"
+                   Text="{Binding PageTitle}" />
 
-        <ListBox ItemsSource="{Binding Customers}">
-            <ListBox.ItemTemplate>
-                <DataTemplate>
-                    <StackPanel>
-                        <TextBlock Text="{Binding FirstName}" />
-                        <TextBlock Text="{Binding LastName}" />
-                        <TextBlock Text="{Binding Email}" />
-                    </StackPanel>
-                </DataTemplate>
-            </ListBox.ItemTemplate>
-        </ListBox>
+        <!-- Customer table -->
+        <ScrollViewer HorizontalScrollBarVisibility="Auto"
+                      VerticalScrollBarVisibility="Disabled">
+
+            <StackPanel Width="1000">
+
+                <!-- Table headers -->
+                <Border BorderBrush="White"
+                        BorderThickness="0 0 0 1"
+                        Padding="0 20 0 10">
+
+                    <Grid ColumnDefinitions="250,250,500,*,*">
+
+                        <TextBlock Grid.Column="0"
+                                   Text="Förnamn"
+                                   FontWeight="Bold"
+                                   FontSize="16"/>
+
+                        <TextBlock Grid.Column="1"
+                                   Text="Efternamn"
+                                   FontWeight="Bold"
+                                   FontSize="16"/>
+
+                        <TextBlock Grid.Column="2"
+                                   Text="E-post"
+                                   FontWeight="Bold"
+                                   FontSize="16"
+                                   HorizontalAlignment="Right"
+                                   />
+                        <Label Grid.Column="3" HorizontalAlignment="Center"  />
+                        <Label Grid.Column="4" HorizontalAlignment="Center"  />
+                    </Grid>
+                </Border>
+
+                <!-- Customer rows -->
+                <ScrollViewer Height="500"
+                              VerticalScrollBarVisibility="Auto"
+                              HorizontalScrollBarVisibility="Disabled">
+
+                    <ItemsControl ItemsSource="{Binding Customers}"
+                                  Margin="0 10 0 0">
+
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+
+                                <Border BorderBrush="#555555"
+                                        BorderThickness="0 0 0 1"
+                                        Padding="5 12">
+
+                                    <Grid ColumnDefinitions="250,250,500,*,*">
+
+                                        <TextBlock Grid.Column="0"
+                                                   Text="{Binding FirstName}"
+                                                   FontSize="15"/>
+
+                                        <TextBlock Grid.Column="1"
+                                                   Text="{Binding LastName}"
+                                                   FontSize="15"/>
+
+                                        <TextBlock Grid.Column="2"
+                                                   Text="{Binding Email}"
+                                                   FontSize="15"/>
+                                        <Button Grid.Column="3"
+                                                Classes="icon-edit"
+                                                Command="{Binding $parent[UserControl].DataContext.EditCommand}"
+                                                CommandParameter="{Binding Id}"
+                                                HorizontalAlignment="Center" />
+
+                                        <Button Grid.Column="4"
+                                                Classes="icon-delete"
+                                                HorizontalAlignment="Center"
+                                                Command="{Binding $parent[UserControl].DataContext.DeleteCommand}"
+                                                CommandParameter="{Binding Id}"
+                                                />
+                                    </Grid>
+
+                                </Border>
+
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+
+                    </ItemsControl>
+
+                </ScrollViewer>
+
+            </StackPanel>
+        </ScrollViewer>
 
     </StackPanel>
 
