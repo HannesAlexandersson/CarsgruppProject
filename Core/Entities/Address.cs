@@ -8,4 +8,5 @@ public class Address : BaseEntity
     public AddressType AddressType { get; set; } = null!;
     public PostalCode PostalCode { get; set; } = null!;
     public List<Customer> Customers { get; set; } = [];
+    public List<Manufacturer> Manufacturers { get; set; } = [];
 }
