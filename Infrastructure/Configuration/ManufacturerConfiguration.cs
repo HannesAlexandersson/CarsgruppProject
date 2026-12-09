@@ -33,5 +33,12 @@ public class ManufactorerConfiguration : IEntityTypeConfiguration<Manufacturer>
                     .HasForeignKey("manufacturer_id")
                     .OnDelete(DeleteBehavior.Restrict)
             );
+
+        builder
+            .HasMany(m => m.Cars)
+            .WithOne(c => c.Manufacturer)
+            .HasForeignKey(c => c.ManufacturerId)
+            .IsRequired()
+            .OnDelete(DeleteBehavior.Restrict);
     }
 }

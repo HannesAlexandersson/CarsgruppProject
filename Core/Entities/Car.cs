@@ -1,5 +1,3 @@
-
-
 namespace Core.Entities;
 
 public class Car : BaseEntity
@@ -16,4 +14,7 @@ public class Car : BaseEntity
     public bool HasSummerTires { get; set; }
     public int NumberOfKeys { get; set; }
     public bool HasAllKeys { get; set; }
+    // reference and navigational proeprties to manufactoerer tables
+    public int ManufacturerId { get; set; }
+    public required Manufacturer Manufacturer { get; set; }
 }
