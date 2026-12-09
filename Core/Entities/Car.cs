@@ -2,7 +2,6 @@ namespace Core.Entities;
 
 public class Car : BaseEntity
 {
-    public required string Make { get; set; }
     public required string Model { get; set; }
     public required int ModelYear { get; set; }
     public required string RegistrationNumber { get; set; }
