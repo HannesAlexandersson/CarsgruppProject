@@ -9,6 +9,7 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using System;
 
+
 namespace Client;
 
 public partial class App : Application
@@ -23,7 +24,13 @@ public partial class App : Application
 
     public override void OnFrameworkInitializationCompleted()
     {
-        Console.WriteLine("OnFrameworkInitializationCompleted started");
+
+        var collection = new ServiceCollection();
+
+        var serviceProvider = collection.BuildServiceProvider();
+        var vm = serviceProvider.GetRequiredService<MainViewModel>();
+        
+
         if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
         {
             var configuration = new ConfigurationBuilder()
