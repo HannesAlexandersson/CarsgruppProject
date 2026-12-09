@@ -49,3 +49,6 @@ dotnet ef database update --project Infrastructure --startup-project Client --co
 ```
 
 kör detta från rooten så borde eran databas bli uppdaterat med alla tabellerna!
+
+# Seeda databasen
+I rooten finns det en Queries folder med en sqlfil som heter seedqueries, kör alla de kommandona så seedas databasen med mockdata
