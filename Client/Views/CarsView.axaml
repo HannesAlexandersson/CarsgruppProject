@@ -118,7 +118,9 @@
 
                   <Button Grid.Column="13"
                           Classes="icon-delete"
-                          HorizontalAlignment="Center" />
+                          HorizontalAlignment="Center"
+                          Command="{Binding $parent[UserControl].DataContext.DeleteCommand}"
+                          CommandParameter="{Binding Id}" />
 
                 </Grid>
 

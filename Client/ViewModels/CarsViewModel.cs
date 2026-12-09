@@ -55,6 +55,7 @@ public partial class CarsViewModel : ViewModelBase
             _carId = id;
             _mainWindowViewModel!.IsBusy = true;
             ShowDialog = true;
+            // TODO add delete logic IE delete from db
         }
         catch (Exception ex)
         {
