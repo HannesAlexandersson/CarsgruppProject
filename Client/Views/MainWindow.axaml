@@ -1,20 +1,54 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:vm="using:Client.ViewModels"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        xmlns:li="using:LoadingIndicators.Avalonia"
+        xmlns:vm="using:Client.ViewModels"
+        mc:Ignorable="d" d:DesignWidth="1920" d:DesignHeight="1080"
+        Height="1080" Width="1920"
         x:Class="Client.Views.MainWindow"
         x:DataType="vm:MainViewModel"
-        Icon="/Assets/avalonia-logo.ico"
-        Title="carsgruppProject">
+        Title="Client">
 
     <Design.DataContext>
-        <!-- This only sets the DataContext for the previewer in an IDE,
-        to set the actual DataContext for runtime, set the DataContext property in code (look at App.axaml.cs) -->
-        <vm:MainViewModel />
+        <vm:MainViewModel></vm:MainViewModel>
     </Design.DataContext>
 
-    <ContentControl Content="{Binding CurrentView}" />
-
+    <Panel>
+        <Grid ColumnDefinitions="Auto,*" Background="{DynamicResource BackgroundColor}">
+            <Border Padding="10" Background="{DynamicResource PrimaryBackgroundGradient}">
+                <Grid RowDefinitions="*,Auto">
+                    <StackPanel Grid.Row="0" Spacing="10">
+                        <StackPanel Orientation="Horizontal" Spacing="20">
+                            <Svg Width="60" Path="/Assets/Images/cars.jpeg"></Svg>
+                            <TextBlock VerticalAlignment="Center" Text="Project Cars" FontSize="20" Foreground="{DynamicResource ForegroundColor}" />
+                        </StackPanel>
+                        <Button Command="{Binding GoToHomeCommand}" >
+                            <StackPanel Orientation="Horizontal" Spacing="10
+                            ">
+                                <Label Padding="0 6" FontFamily="{DynamicResource IconFont}" Content="&#xe2c2;" />
+                                <Label Content="Hem" />
+                            </StackPanel>
+                        </Button>
+                        <Button Command="{Binding GoToCarsCommand}" >
+                            <StackPanel Orientation="Horizontal" Spacing="10">
+                                <Label Padding="0 6" FontFamily="{DynamicResource IconFont}" Content="&#xE8CC;" />
+                                <Label Content="Produkter" />
+                            </StackPanel>
+                        </Button>
+                        <Button Command="{Binding GoToCustomersCommand}" >
+                            <StackPanel Orientation="Horizontal" Spacing="10">
+                                <Label Padding="0 6" FontFamily="{DynamicResource IconFont}" Content="&#xe4d6;" />
+                                <Label Content="Kunder" />
+                            </StackPanel>
+                        </Button>
+                    </StackPanel>
+                </Grid>
+            </Border>
+            <UserControl Grid.Column="1" Padding="20" Content="{Binding CurrentView}" />
+        </Grid>
+        <Panel Background="Black" Opacity="0.5" IsVisible="{Binding IsBusy}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
+            <li:LoadingIndicator IsActive="{Binding IsBusy}" Width="300" Mode="Ring" SpeedRatio="1.2" />
+        </Panel>
+    </Panel>
 </Window>

@@ -32,24 +32,10 @@ public partial class MainViewModel : ViewModelBase
     [RelayCommand]
     private void GoToHome() => CurrentView = _pageViewFactory!.LoadPageViewModel(Enums.PageViewsEnum.Home);
     [RelayCommand]
-    private void GoToProducts() => CurrentView = _pageViewFactory!.LoadPageViewModel(Enums.PageViewsEnum.Cars);
+    private void GoToCars() => CurrentView = _pageViewFactory!.LoadPageViewModel(Enums.PageViewsEnum.Cars);
     [RelayCommand]
     private void GoToCustomers() => CurrentView = _pageViewFactory!.LoadPageViewModel(Enums.PageViewsEnum.Customers);
 
 
-    public async Task TestDatabaseConnection()
-    {
-        try
-        {
-            await _context.Database.OpenConnectionAsync();
 
-            Console.WriteLine("Database connection: True");
-
-            await _context.Database.CloseConnectionAsync();
-        }
-        catch (Exception ex)
-        {
-            Console.WriteLine($"Database error: {ex}");
-        }
-    }
 }
