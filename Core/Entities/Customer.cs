@@ -1,9 +1,10 @@
-namespace CarsgruppProject;
+namespace Core.Entities;
 
-public class Customer
+public class Customer : BaseEntity
 {
-    public string? FirstName { get; set; }
-    public string? LastName { get; set; }
-    public string? Email { get; set; }
+    public required string FirstName { get; set; }
+    public required string LastName { get; set; }
+    public required string Email { get; set; }
     public string? Phone { get; set; }
+    public List<Address> Addresses { get; set; } = [];
 }
