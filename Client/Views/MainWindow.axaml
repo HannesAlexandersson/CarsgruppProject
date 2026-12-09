@@ -20,7 +20,7 @@
                 <Grid RowDefinitions="*,Auto">
                     <StackPanel Grid.Row="0" Spacing="10">
                         <StackPanel Orientation="Horizontal" Spacing="20">
-                            <Svg Width="60" Path="/Assets/Images/cars.jpeg"></Svg>
+                            <Image Width="60" Source="/Assets/Images/cars.jpeg" />
                             <TextBlock VerticalAlignment="Center" Text="Project Cars" FontSize="20" Foreground="{DynamicResource ForegroundColor}" />
                         </StackPanel>
                         <Button Command="{Binding GoToHomeCommand}" >
@@ -33,7 +33,7 @@
                         <Button Command="{Binding GoToCarsCommand}" >
                             <StackPanel Orientation="Horizontal" Spacing="10">
                                 <Label Padding="0 6" FontFamily="{DynamicResource IconFont}" Content="&#xE8CC;" />
-                                <Label Content="Produkter" />
+                                <Label Content="Bilar" />
                             </StackPanel>
                         </Button>
                         <Button Command="{Binding GoToCustomersCommand}" >
