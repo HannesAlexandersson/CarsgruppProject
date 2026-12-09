@@ -10,6 +10,9 @@ public partial class MainViewModel : ViewModelBase
 {
     private readonly CarsDbContext _context;
 
+    [ObservableProperty]
+    private ViewModelBase currentView = new CustomersViewModel();
+
     public MainViewModel(CarsDbContext context)
     {
         _context = context;
