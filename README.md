@@ -41,3 +41,11 @@ dotnet user-secrets list --project Client
 ```
 
 Sedan om user secrets psql finns där borde allt fungera!
+
+# Migrations etc
+jag har skapat tabellerna i en migration så allt ni behöver göra efter att ni har pullat main är att köra : 
+```
+dotnet ef database update --project Infrastructure --startup-project Client --context CarsDbContext
+```
+
+kör detta från rooten så borde eran databas bli uppdaterat med alla tabellerna!
