@@ -24,7 +24,7 @@ public class PostalCodeConfiguration : IEntityTypeConfiguration<PostalCode>
             .IsRequired();
 
         builder
-            .HasOne(p => p.Cities)
+           .HasOne(p => p.City)
             .WithMany(c => c.PostalCodes)
             .HasForeignKey(p => p.CityId)
             .OnDelete(DeleteBehavior.Restrict);

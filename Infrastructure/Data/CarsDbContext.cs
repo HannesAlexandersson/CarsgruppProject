@@ -7,7 +7,6 @@ namespace Infrastructure.Data
 {
     public class CarsDbContext(DbContextOptions options) : DbContext(options)
     {
-        // uncomment when enities are available
         public DbSet<Manufacturer> Manufacturers { get; set; }
         public DbSet<Car> Cars { get; set; }
         public DbSet<Customer> Customers { get; set; }
@@ -20,19 +19,14 @@ namespace Infrastructure.Data
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
-            // uncomment when enities are available
             modelBuilder.ApplyConfiguration(new ManufactorerConfiguration());
             modelBuilder.ApplyConfiguration(new CarConfiguration());
             modelBuilder.ApplyConfiguration(new CustomerConfiguration());
             modelBuilder.ApplyConfiguration(new CarTransactionConfiguration());
-            /*  
-            
-            
-             modelBuilder.ApplyConfiguration(new AddressConfiguration());
-            
-             modelBuilder.ApplyConfiguration(new PostalCodeConfiguration());
-             modelBuilder.ApplyConfiguration(new CityConfiguration());
-             modelBuilder.ApplyConfiguration(new AddressTypeConfiguration()); */
+            modelBuilder.ApplyConfiguration(new AddressConfiguration());
+            modelBuilder.ApplyConfiguration(new PostalCodeConfiguration());
+            modelBuilder.ApplyConfiguration(new CityConfiguration());
+            modelBuilder.ApplyConfiguration(new AddressTypeConfiguration());
         }
     }
 }

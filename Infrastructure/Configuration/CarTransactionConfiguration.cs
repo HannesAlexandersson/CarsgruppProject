@@ -30,6 +30,11 @@ public class CarTransactionConfiguration : IEntityTypeConfiguration<CarTransacti
             .HasColumnName("transaction_date")
             .IsRequired();
 
+        builder.Property(p => p.Price)
+            .HasColumnName("price")
+            .HasPrecision(12, 2)
+            .IsRequired();
+
         builder
             .HasOne(t => t.Car)
             .WithMany(c => c.CarTransactions)
@@ -43,5 +48,7 @@ public class CarTransactionConfiguration : IEntityTypeConfiguration<CarTransacti
             .HasForeignKey(t => t.CustomerId)
             .IsRequired()
             .OnDelete(DeleteBehavior.Restrict);
+
+
     }
 }
