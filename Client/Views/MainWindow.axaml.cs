@@ -1,6 +1,6 @@
 using Avalonia.Controls;
 
-namespace carsgruppProject.Views;
+namespace Client.Views;
 
 public partial class MainWindow : Window
 {
