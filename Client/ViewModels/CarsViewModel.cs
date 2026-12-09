@@ -25,7 +25,7 @@ public partial class CarsViewModel : ViewModelBase
     /*  [ObservableProperty]
      public partial ObservableCollection<CarListDto> Cars { get; set; } = []; */ // TODO:when we have the DTO's uncomment this!!!
     [ObservableProperty]
-    public partial ObservableCollection<Core.Entities.Car> Cars { get; set; } = []; // instead of this
+    public partial ObservableCollection<Car> Cars { get; set; } = []; // instead of this
     public CarsViewModel()
     {
         PageTitle = "Cars";

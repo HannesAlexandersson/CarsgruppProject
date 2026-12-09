@@ -39,7 +39,7 @@
                 BorderThickness="0 0 0 1"
                 Padding="0 50 0 5">
 
-          <Grid ColumnDefinitions="130,160,150,100,110,80,110,110,100,110,120,120,65,65">
+          <Grid ColumnDefinitions="110,160,150,100,110,80,160,160,145,125,110,110,65,65">
 
             <Label Grid.Column="0" Content="RegNum" />
             <Label Grid.Column="1" Content="Tillverkare" />
@@ -53,8 +53,8 @@
             <Label Grid.Column="9" Content="Alla nycklar" />
             <Label Grid.Column="10" Content="Köppris" HorizontalAlignment="Right" />
             <Label Grid.Column="11" Content="Säljpris" HorizontalAlignment="Right" />
-            <Label Grid.Column="12" />
-            <Label Grid.Column="13" />
+            <Label Grid.Column="12" HorizontalAlignment="Center"  />
+            <Label Grid.Column="13" HorizontalAlignment="Center"  />
 
           </Grid>
         </Border>
@@ -70,7 +70,7 @@
             <ItemsControl.ItemTemplate>
               <DataTemplate>
 
-                <Grid ColumnDefinitions="130,160,150,100,110,80,110,110,100,110,120,120,65,65">
+                <Grid ColumnDefinitions="110,160,150,100,110,80,160,160,145,125,110,110,65,65">
 
                   <Label Grid.Column="0"
                          Content="{Binding RegistrationNumber}" />
