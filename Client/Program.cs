@@ -1,7 +1,7 @@
 ﻿using Avalonia;
 using System;
 
-namespace carsgruppProject;
+namespace Client;
 
 sealed class Program
 {

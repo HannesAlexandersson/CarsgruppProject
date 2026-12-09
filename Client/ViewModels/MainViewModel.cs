@@ -1,9 +1,34 @@
 using CommunityToolkit.Mvvm.ComponentModel;
+using System;
+using System.Threading.Tasks;
+using Infrastructure.Data;
+using Microsoft.EntityFrameworkCore;
 
-namespace carsgruppProject.ViewModels;
+namespace Client.ViewModels;
 
 public partial class MainViewModel : ViewModelBase
 {
-    [ObservableProperty]
-    public partial string Greeting { get; set; } = "Welcome to Avalonia!";
+    private readonly CarsDbContext _context;
+
+    public MainViewModel(CarsDbContext context)
+    {
+        _context = context;
+    }
+
+
+    public async Task TestDatabaseConnection()
+    {
+        try
+        {
+            await _context.Database.OpenConnectionAsync();
+
+            Console.WriteLine("Database connection: True");
+
+            await _context.Database.CloseConnectionAsync();
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Database error: {ex}");
+        }
+    }
 }
