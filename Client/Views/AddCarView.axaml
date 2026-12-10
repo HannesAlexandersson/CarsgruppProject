@@ -1,0 +1,186 @@
+
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:Client.ViewModels"
+             xmlns:models="using:Core.Entities"
+             mc:Ignorable="d"
+             d:DesignWidth="900"
+             d:DesignHeight="750"
+             x:Class="Client.Views.AddCarView"
+             x:DataType="vm:AddCarViewModel">
+
+  <Design.DataContext>
+    <vm:AddCarViewModel />
+  </Design.DataContext>
+
+  <Grid>
+    <ScrollViewer VerticalScrollBarVisibility="Auto"
+                  HorizontalScrollBarVisibility="Auto">
+
+      <StackPanel Margin="20" Spacing="15">
+        <TextBlock Classes="pageTitle"
+                   Text="{Binding PageTitle}" />
+
+        <Border HorizontalAlignment="Center"
+                Padding="25"
+                BorderThickness="1"
+                CornerRadius="10">
+
+          <StackPanel Spacing="15">
+
+            <Grid ColumnDefinitions="200,250"
+                  RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto"
+                  RowSpacing="12"
+                  ColumnSpacing="10">
+
+              <TextBlock Grid.Row="0" Grid.Column="0"
+                         Text="Modell *"
+                         VerticalAlignment="Center" />
+              <TextBox Grid.Row="0" Grid.Column="1"
+                       Text="{Binding Car.Model}" />
+
+              <TextBlock Grid.Row="1" Grid.Column="0"
+                         Text="Årsmodell *"
+                         VerticalAlignment="Center" />
+              <TextBox Grid.Row="1" Grid.Column="1"
+                       Text="{Binding Car.ModelYear}" />
+
+              <TextBlock Grid.Row="2" Grid.Column="0"
+                         Text="Registreringsnummer *"
+                         VerticalAlignment="Center" />
+              <TextBox Grid.Row="2" Grid.Column="1"
+                       Text="{Binding Car.RegistrationNumber}" />
+
+              <TextBlock Grid.Row="3" Grid.Column="0"
+                         Text="Färg *"
+                         VerticalAlignment="Center" />
+              <TextBox Grid.Row="3" Grid.Column="1"
+                       Text="{Binding Car.Color}" />
+
+              <TextBlock Grid.Row="4" Grid.Column="0"
+                         Text="Tillverkare *"
+                         VerticalAlignment="Center" />
+              <ComboBox Grid.Row="4" Grid.Column="1"
+                        ItemsSource="{Binding Manufacturers}"
+                        SelectedItem="{Binding SelectedManufacturer}">
+                <ComboBox.ItemTemplate>
+                  <DataTemplate x:DataType="models:Manufacturer">
+                    <TextBlock Text="{Binding Name}" />
+                  </DataTemplate>
+                </ComboBox.ItemTemplate>
+              </ComboBox>
+
+              <TextBlock Grid.Row="5" Grid.Column="0"
+                         Text="Lägg till ny tillverkare"
+                         VerticalAlignment="Center" />
+              <CheckBox Grid.Row="5" Grid.Column="1"
+                        IsChecked="{Binding AddNewManufacturer}" />
+
+              <TextBlock Grid.Row="6" Grid.Column="0"
+                         Text="Nytt tillverkarnamn"
+                         VerticalAlignment="Center" />
+              <TextBox Grid.Row="6" Grid.Column="1"
+                       Text="{Binding NewManufacturerName}"
+                       IsVisible="{Binding AddNewManufacturer}" />
+
+              <TextBlock Grid.Row="7" Grid.Column="0"
+                         Text="Antal dörrar"
+                         VerticalAlignment="Center" />
+              <TextBox Grid.Row="7" Grid.Column="1"
+                       Text="{Binding Car.Doors}" />
+
+              <TextBlock Grid.Row="8" Grid.Column="0"
+                         Text="Inköpspris"
+                         VerticalAlignment="Center" />
+              <TextBox Grid.Row="8" Grid.Column="1"
+                       Text="{Binding Car.PurchasePrice}" />
+
+              <TextBlock Grid.Row="9" Grid.Column="0"
+                         Text="Försäljningspris"
+                         VerticalAlignment="Center" />
+              <TextBox Grid.Row="9" Grid.Column="1"
+                       Text="{Binding Car.SellingPrice}" />
+
+              <TextBlock Grid.Row="10" Grid.Column="0"
+                         Text="Antal nycklar"
+                         VerticalAlignment="Center" />
+              <TextBox Grid.Row="10" Grid.Column="1"
+                       Text="{Binding Car.NumberOfKeys}" />
+
+              <TextBlock Grid.Row="11" Grid.Column="0"
+                         Text="Vinterdäck"
+                         VerticalAlignment="Center" />
+              <CheckBox Grid.Row="11" Grid.Column="1"
+                        IsChecked="{Binding Car.HasWinterTires}" />
+
+              <TextBlock Grid.Row="12" Grid.Column="0"
+                         Text="Sommardäck"
+                         VerticalAlignment="Center" />
+              <CheckBox Grid.Row="12" Grid.Column="1"
+                        IsChecked="{Binding Car.HasSummerTires}" />
+
+              <TextBlock Grid.Row="13" Grid.Column="0"
+                         Text="Alla nycklar finns"
+                         VerticalAlignment="Center" />
+              <CheckBox Grid.Row="13" Grid.Column="1"
+                        IsChecked="{Binding Car.HasAllKeys}" />
+
+            </Grid>
+
+            <TextBlock Text="{Binding ErrorMessage}"
+                       Foreground="Red"
+                       TextWrapping="Wrap" />
+
+            <StackPanel Orientation="Horizontal"
+                        HorizontalAlignment="Center"
+                        Spacing="20"
+                        Margin="0,20,0,0">
+
+              <Button Content="Avbryt"
+                      Command="{Binding $parent[Window].((vm:MainViewModel)DataContext).GoToCarsCommand}" />
+
+              <Button Content="Spara"
+                      Command="{Binding ShowPopUpCommand}" />
+
+            </StackPanel>
+
+          </StackPanel>
+        </Border>
+      </StackPanel>
+    </ScrollViewer>
+
+    <Popup IsOpen="{Binding ShowDialog}"
+           Placement="Center">
+
+      <Border Padding="30"
+              Background="{DynamicResource WarningPopUpGradient}"
+              BorderBrush="{DynamicResource White-100}"
+              BorderThickness="2"
+              CornerRadius="20">
+
+        <StackPanel Spacing="20">
+          <TextBlock Text="Vill du lägga till den här bilen?"
+                     Foreground="{DynamicResource danger}"
+                     FontSize="22"
+                     TextWrapping="Wrap" />
+
+          <StackPanel Orientation="Horizontal"
+                      Spacing="20"
+                      HorizontalAlignment="Center">
+
+            <Button Content="Avbryt"
+                    Classes="Warning"
+                    Command="{Binding AbortCommand}" />
+
+            <Button Content="Ja"
+                    Classes="Warning"
+                    Command="{Binding ConfirmCommand}" />
+
+          </StackPanel>
+        </StackPanel>
+      </Border>
+    </Popup>
+  </Grid>
+</UserControl>

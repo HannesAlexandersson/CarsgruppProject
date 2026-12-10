@@ -4,6 +4,7 @@
 
   <SolidColorBrush x:Key="ForegroundColor" Color="{DynamicResource PrimaryForegroundColor}" />
   <SolidColorBrush x:Key="BackgroundColor" Color="{DynamicResource PrimaryBackgroundColor}" />
+  <SolidColorBrush x:Key="ButtonBgClr" Color="{DynamicResource BtnBackgroundColor}" />
   <SolidColorBrush x:Key="Danger" Color="{DynamicResource DangerColor}" />
   <SolidColorBrush x:Key="Confirm" Color="{DynamicResource ConfirmColor}" />
 

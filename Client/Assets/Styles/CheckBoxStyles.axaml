@@ -1,0 +1,37 @@
+
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+  <Styles.Resources>
+    <ResourceDictionary>
+      <SolidColorBrush x:Key="CheckBoxCheckBackgroundFillUnchecked" Color="White" />
+      <SolidColorBrush x:Key="CheckBoxCheckBackgroundFillUncheckedPointerOver" Color="White" />
+      <SolidColorBrush x:Key="CheckBoxCheckBackgroundFillUncheckedPressed" Color="White" />
+      <SolidColorBrush x:Key="CheckBoxCheckBackgroundFillUncheckedDisabled" Color="White" />
+
+      <SolidColorBrush x:Key="CheckBoxCheckBackgroundFillChecked" Color="White" />
+      <SolidColorBrush x:Key="CheckBoxCheckBackgroundFillCheckedPointerOver" Color="White" />
+      <SolidColorBrush x:Key="CheckBoxCheckBackgroundFillCheckedPressed" Color="White" />
+      <SolidColorBrush x:Key="CheckBoxCheckBackgroundFillCheckedDisabled" Color="White" />
+
+      <SolidColorBrush x:Key="CheckBoxCheckBackgroundFillIndeterminate" Color="White" />
+
+      <SolidColorBrush x:Key="CheckBoxCheckGlyphForegroundUnchecked" Color="Black" />
+      <SolidColorBrush x:Key="CheckBoxCheckGlyphForegroundUncheckedPointerOver" Color="Black" />
+      <SolidColorBrush x:Key="CheckBoxCheckGlyphForegroundUncheckedPressed" Color="Black" />
+      <SolidColorBrush x:Key="CheckBoxCheckGlyphForegroundUncheckedDisabled" Color="Black" />
+
+      <SolidColorBrush x:Key="CheckBoxCheckGlyphForegroundChecked" Color="Black" />
+      <SolidColorBrush x:Key="CheckBoxCheckGlyphForegroundCheckedPointerOver" Color="Black" />
+      <SolidColorBrush x:Key="CheckBoxCheckGlyphForegroundCheckedPressed" Color="Black" />
+      <SolidColorBrush x:Key="CheckBoxCheckGlyphForegroundCheckedDisabled" Color="Black" />
+
+      <SolidColorBrush x:Key="CheckBoxCheckGlyphForegroundIndeterminate" Color="Black" />
+    </ResourceDictionary>
+  </Styles.Resources>
+
+  <Style Selector="CheckBox">
+    <Setter Property="Foreground" Value="White" />
+  </Style>
+
+</Styles>
