@@ -129,6 +129,71 @@
 
             </Grid>
 
+            <TextBlock Text="Kund *"
+                       FontSize="18"
+                       FontWeight="Bold"
+                       Margin="0,10,0,0" />
+
+            <Grid ColumnDefinitions="200,250"
+                  RowDefinitions="Auto,Auto,Auto,Auto,Auto"
+                  RowSpacing="12"
+                  ColumnSpacing="10">
+
+              <TextBlock Grid.Row="0" Grid.Column="0"
+                         Text="Skapa ny kund"
+                         VerticalAlignment="Center" />
+              <CheckBox Grid.Row="0" Grid.Column="1"
+                        IsChecked="{Binding AddNewCustomer}" />
+
+              <TextBlock Grid.Row="1" Grid.Column="0"
+                         Text="Välj befintlig kund"
+                         VerticalAlignment="Center"
+                         IsVisible="{Binding !AddNewCustomer}" />
+              <ComboBox Grid.Row="1" Grid.Column="1"
+                        ItemsSource="{Binding Customers}"
+                        SelectedItem="{Binding SelectedCustomer}"
+                        IsVisible="{Binding !AddNewCustomer}">
+                <ComboBox.ItemTemplate>
+                  <DataTemplate x:DataType="models:Customer">
+                    <TextBlock Text="{Binding FirstName}" />
+                  </DataTemplate>
+                </ComboBox.ItemTemplate>
+              </ComboBox>
+
+              <TextBlock Grid.Row="1" Grid.Column="0"
+                         Text="Förnamn *"
+                         VerticalAlignment="Center"
+                         IsVisible="{Binding AddNewCustomer}" />
+              <TextBox Grid.Row="1" Grid.Column="1"
+                       Text="{Binding NewCustomer.FirstName}"
+                       IsVisible="{Binding AddNewCustomer}" />
+
+              <TextBlock Grid.Row="2" Grid.Column="0"
+                         Text="Efternamn *"
+                         VerticalAlignment="Center"
+                         IsVisible="{Binding AddNewCustomer}" />
+              <TextBox Grid.Row="2" Grid.Column="1"
+                       Text="{Binding NewCustomer.LastName}"
+                       IsVisible="{Binding AddNewCustomer}" />
+
+              <TextBlock Grid.Row="3" Grid.Column="0"
+                         Text="E-post *"
+                         VerticalAlignment="Center"
+                         IsVisible="{Binding AddNewCustomer}" />
+              <TextBox Grid.Row="3" Grid.Column="1"
+                       Text="{Binding NewCustomer.Email}"
+                       IsVisible="{Binding AddNewCustomer}" />
+
+              <TextBlock Grid.Row="4" Grid.Column="0"
+                         Text="Telefon"
+                         VerticalAlignment="Center"
+                         IsVisible="{Binding AddNewCustomer}" />
+              <TextBox Grid.Row="4" Grid.Column="1"
+                       Text="{Binding NewCustomer.Phone}"
+                       IsVisible="{Binding AddNewCustomer}" />
+
+            </Grid>
+
             <TextBlock Text="{Binding ErrorMessage}"
                        Foreground="Red"
                        TextWrapping="Wrap" />
