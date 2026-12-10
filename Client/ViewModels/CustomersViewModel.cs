@@ -83,17 +83,9 @@ public partial class CustomersViewModel : ViewModelBase
     }
 
     [RelayCommand]
-    private async Task Edit(int id)
+    private void Edit(int id)
     {
-        var customer = await _customerRepo!.FindByIdAsync(id);
-        if (customer is not null)
-        {
-            Console.WriteLine(customer.FirstName + customer.LastName); // TODO Add view singular view for cars
-        }
-        else
-        {
-            Console.WriteLine("Hittade inget!!!");
-        }
+        _mainWindowViewModel!.GoToCustomerDetailsCommand.Execute(id);
     }
 
     private async void Init()

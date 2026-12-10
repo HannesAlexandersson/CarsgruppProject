@@ -1,0 +1,198 @@
+
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:Client.ViewModels"
+             mc:Ignorable="d"
+             d:DesignWidth="800"
+             d:DesignHeight="650"
+             x:Class="Client.Views.CustomerDetailsView"
+             x:DataType="vm:CustomerDetailsViewModel">
+
+  <Design.DataContext>
+    <vm:CustomerDetailsViewModel />
+  </Design.DataContext>
+
+  <Grid RowDefinitions="Auto,*">
+
+    <TextBlock Grid.Row="0"
+               Classes="pageTitle"
+               Text="{Binding PageTitle}"
+               Margin="0 15 0 0" />
+
+    <ScrollViewer Grid.Row="1"
+                  VerticalScrollBarVisibility="Auto"
+                  HorizontalScrollBarVisibility="Auto">
+
+      <StackPanel>
+
+        <Border HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                Padding="10 30">
+
+          <StackPanel>
+
+            <Grid RowSpacing="10"
+                  ColumnSpacing="10"
+                  RowDefinitions="Auto,Auto,Auto,Auto"
+                  ColumnDefinitions="200,250">
+
+              <Label Grid.Row="0"
+                     Grid.Column="0"
+                     Classes="form"
+                     HorizontalAlignment="Right"
+                     Content="Förnamn" />
+
+              <TextBox Grid.Row="0"
+                       Grid.Column="1"
+                       Classes="form"
+                       Text="{Binding Customer.FirstName}" />
+
+              <Label Grid.Row="1"
+                     Grid.Column="0"
+                     Classes="form"
+                     HorizontalAlignment="Right"
+                     Content="Efternamn" />
+
+              <TextBox Grid.Row="1"
+                       Grid.Column="1"
+                       Classes="form"
+                       Text="{Binding Customer.LastName}" />
+
+              <Label Grid.Row="2"
+                     Grid.Column="0"
+                     Classes="form"
+                     HorizontalAlignment="Right"
+                     Content="E-post" />
+
+              <TextBox Grid.Row="2"
+                       Grid.Column="1"
+                       Classes="form"
+                       Text="{Binding Customer.Email}" />
+
+              <Label Grid.Row="3"
+                     Grid.Column="0"
+                     Classes="form"
+                     HorizontalAlignment="Right"
+                     Content="Telefon" />
+
+              <TextBox Grid.Row="3"
+                       Grid.Column="1"
+                       Classes="form"
+                       Text="{Binding Customer.Phone}" />
+
+            </Grid>
+
+            <TextBlock Text="Adresser"
+                       FontSize="18"
+                       FontWeight="Bold"
+                       Margin="0 25 0 10" />
+
+            <ItemsControl ItemsSource="{Binding Addresses}">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                  <Grid RowDefinitions="Auto,Auto,Auto"
+                        ColumnDefinitions="200,250"
+                        RowSpacing="10"
+                        ColumnSpacing="10"
+                        Margin="0 0 0 20">
+
+                    <Label Grid.Row="0"
+                           Grid.Column="0"
+                           Classes="form"
+                           HorizontalAlignment="Right"
+                           Content="Gatuadress" />
+
+                    <TextBox Grid.Row="0"
+                             Grid.Column="1"
+                             Classes="form"
+                             Text="{Binding AddressLine}" />
+
+                    <Label Grid.Row="1"
+                           Grid.Column="0"
+                           Classes="form"
+                           HorizontalAlignment="Right"
+                           Content="Postnummer" />
+
+                    <TextBox Grid.Row="1"
+                             Grid.Column="1"
+                             Classes="form"
+                             Text="{Binding PostalCode}" />
+
+                    <Label Grid.Row="2"
+                           Grid.Column="0"
+                           Classes="form"
+                           HorizontalAlignment="Right"
+                           Content="Ort" />
+
+                    <TextBox Grid.Row="2"
+                             Grid.Column="1"
+                             Classes="form"
+                             Text="{Binding City}" />
+
+                  </Grid>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+
+            <StackPanel Orientation="Horizontal"
+                        Spacing="20"
+                        HorizontalAlignment="Center"
+                        Margin="0 30 0 0">
+
+              <Button Classes="form"
+                      Command="{Binding $parent[Window].((vm:MainViewModel)DataContext).GoToCustomersCommand}">
+                <Label Content="Tillbaka"
+                       VerticalAlignment="Center" />
+              </Button>
+
+              <Button Classes="form"
+                      Command="{Binding SaveCommand}">
+                <Label Content="Spara"
+                       VerticalAlignment="Center" />
+              </Button>
+
+            </StackPanel>
+
+          </StackPanel>
+        </Border>
+      </StackPanel>
+    </ScrollViewer>
+
+    <Popup IsOpen="{Binding ShowDialog}"
+           Placement="Center">
+
+      <Border Padding="30"
+              Background="{DynamicResource WarningPopUpGradient}"
+              BorderBrush="{DynamicResource White-100}"
+              BorderThickness="2"
+              CornerRadius="30">
+
+        <StackPanel Spacing="20">
+
+          <TextBlock Padding="20"
+                     Text="Vill du spara ändringarna?"
+                     Foreground="{DynamicResource danger}"
+                     FontSize="24"
+                     TextWrapping="Wrap" />
+
+          <StackPanel Orientation="Horizontal"
+                      Spacing="20"
+                      HorizontalAlignment="Center">
+
+            <Button Classes="Warning"
+                    Content="Avbryt"
+                    Command="{Binding CancelCommand}" />
+
+            <Button Classes="Warning"
+                    Content="Spara"
+                    Command="{Binding ConfirmCommand}" />
+
+          </StackPanel>
+        </StackPanel>
+      </Border>
+    </Popup>
+
+  </Grid>
+</UserControl>

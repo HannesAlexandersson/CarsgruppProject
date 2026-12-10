@@ -79,17 +79,9 @@ public partial class CarsViewModel : ViewModelBase
     }
 
     [RelayCommand]
-    private async Task Edit(int id)
+    private void Edit(int id)
     {
-        var car = await _carRepo!.FindByIdAsync(id);
-        if (car is not null)
-        {
-            Console.WriteLine(car.Model); // TODO Add view singular view for cars
-        }
-        else
-        {
-            Console.WriteLine("Hittade inget!!!");
-        }
+        _mainWindowViewModel!.GoToCarDetailsCommand.Execute(id);
     }
 
     private async void Init()

@@ -5,6 +5,7 @@ using Infrastructure.Data;
 using Microsoft.EntityFrameworkCore;
 using Client.Factories;
 using CommunityToolkit.Mvvm.Input;
+using Core.Entities;
 
 namespace Client.ViewModels;
 
@@ -35,7 +36,19 @@ public partial class MainViewModel : ViewModelBase
     private void GoToCars() => CurrentView = _pageViewFactory!.LoadPageViewModel(Enums.PageViewsEnum.Cars);
     [RelayCommand]
     private void GoToCustomers() => CurrentView = _pageViewFactory!.LoadPageViewModel(Enums.PageViewsEnum.Customers);
+    [RelayCommand]
+    private async Task GoToCustomerDetails(int customerId)
+    {
+        CurrentView = _pageViewFactory!.LoadPageViewModel(Enums.PageViewsEnum.EditCustomer);
+        await ((CustomerDetailsViewModel)CurrentView).Init(customerId);
+    }
 
+    [RelayCommand]
+    private async Task GoToCarDetails(int carId)
+    {
+        CurrentView = _pageViewFactory!.LoadPageViewModel(Enums.PageViewsEnum.EditCar);
+        await ((CarDetailsViewModel)CurrentView).Init(carId);
+    }
 
 
 }
