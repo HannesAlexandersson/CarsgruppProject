@@ -133,7 +133,6 @@
       </StackPanel>
     </ScrollViewer>
 
-    <!-- Delete confirmation popup -->
     <Popup IsOpen="{Binding ShowDialog}"
            Placement="Center">
 

@@ -13,12 +13,24 @@
     </Design.DataContext>
 
     <Grid RowDefinitions="Auto,*">
-
-        <TextBlock Grid.Row="0"
-                   Classes="pageTitle"
-                   Text="{Binding PageTitle}"
-                   Margin="0 15 0 0" />
-
+        <StackPanel>
+            <TextBlock Grid.Row="0"
+                       Classes="pageTitle"
+                       Text="{Binding PageTitle}"
+                       Margin="0 15 0 0" />
+            <TextBox Text="{Binding SearchValue}"
+                     PlaceholderText="Sök efter kund"
+                     HorizontalAlignment="Left"
+                     Width="600"
+                     Padding="10"
+                     FontSize="20"
+                     FontWeight="SemiBold">
+                <TextBox.KeyBindings>
+                    <KeyBinding Command="{Binding SearchCommand}"
+                                Gesture="Enter" />
+                </TextBox.KeyBindings>
+            </TextBox>
+        </StackPanel>
         <Grid Grid.Row="1">
 
             <ScrollViewer HorizontalScrollBarVisibility="Auto"
@@ -84,11 +96,10 @@
                                                 Classes="icon-edit"
                                                 Command="{Binding $parent[UserControl].DataContext.EditCommand}"
                                                 CommandParameter="{Binding Id}"
-                                                HorizontalAlignment="Center" />
+                                                />
 
                                         <Button Grid.Column="4"
                                                 Classes="icon-delete"
-                                                HorizontalAlignment="Center"
                                                 Command="{Binding $parent[UserControl].DataContext.DeleteCommand}"
                                                 CommandParameter="{Binding Id}" />
 

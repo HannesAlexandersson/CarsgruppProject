@@ -1,6 +1,7 @@
 
 using System;
 using System.Collections.ObjectModel;
+using System.Linq;
 using System.Threading.Tasks;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
@@ -52,18 +53,17 @@ public partial class CustomersViewModel : ViewModelBase
     }
 
     [RelayCommand]
-    private async Task Delete(string id)
+    private async Task Delete(int id)
     {
         try
         {
-            _customerId = id;
+            _customerId = id.ToString();
             _mainWindowViewModel!.IsBusy = true;
             ShowDialog = true;
-            // TODO add delete logic IE delete from db
         }
         catch (Exception ex)
         {
-            Console.Write(ex.Message);
+            Console.WriteLine(ex.Message);
         }
     }
 
@@ -103,8 +103,19 @@ public partial class CustomersViewModel : ViewModelBase
             {
                 var customers = await _customerRepo.ListAllAsync();
 
-                Customers = new ObservableCollection<Customer>(customers);
+                if (!string.IsNullOrWhiteSpace(SearchValue))
+                {
+                    customers = customers
+                        .Where(c =>
+                            c.FirstName.Contains(SearchValue, StringComparison.OrdinalIgnoreCase) ||
+                            c.LastName.Contains(SearchValue, StringComparison.OrdinalIgnoreCase) ||
+                            c.Email.Contains(SearchValue, StringComparison.OrdinalIgnoreCase) ||
+                            (c.Phone != null &&
+                             c.Phone.Contains(SearchValue, StringComparison.OrdinalIgnoreCase)))
+                        .ToList();
+                }
 
+                Customers = new ObservableCollection<Customer>(customers);
             }
         }
         catch (Exception ex)
