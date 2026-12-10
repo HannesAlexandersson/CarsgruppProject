@@ -3,6 +3,8 @@ using System;
 using System.Collections.ObjectModel;
 using System.Linq;
 using System.Threading.Tasks;
+using Client.DTOs;
+using Client.Mappings;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Core.Entities;
@@ -25,10 +27,8 @@ public partial class CustomersViewModel : ViewModelBase
     [ObservableProperty]
     public partial string SearchValue { get; set; } = string.Empty;
 
-    /*  [ObservableProperty]
-        public partial ObservableCollection<CustomerListDto> Customers { get; set; } = []; */ // TODO:when we have the DTO's uncomment this!!!
     [ObservableProperty]
-    public partial ObservableCollection<Customer> Customers { get; set; } = [];
+    public partial ObservableCollection<CustomerListDTO> Customers { get; set; } = [];
 
     public CustomersViewModel()
     {
@@ -77,11 +77,11 @@ public partial class CustomersViewModel : ViewModelBase
         {
             _mainWindowViewModel!.IsBusy = true;
             //TODO uncomment this when DTO' exists
-            /*   var entities = await _customerRepo.ListAsync(new CustomerSpecification());
+            var entities = await _customerRepo.ListAsync(new CustomerSpecification());
 
-              Customers = new ObservableCollection<CustomerListDto>(
-                  entities.Select(c => c.MapTo()).ToList()
-                  ); */
+            Customers = new ObservableCollection<CustomerListDTO>(
+                entities.Select(c => c.MapTo()).ToList()
+                );
 
             var customers = await _customerRepo!.ListAsync(new CustomerSpecification());
 
@@ -144,11 +144,17 @@ public partial class CustomersViewModel : ViewModelBase
                             c.LastName.Contains(SearchValue, StringComparison.OrdinalIgnoreCase) ||
                             c.Email.Contains(SearchValue, StringComparison.OrdinalIgnoreCase) ||
                             (c.Phone != null &&
-                             c.Phone.Contains(SearchValue, StringComparison.OrdinalIgnoreCase)))
+                            c.Phone.Contains(SearchValue, StringComparison.OrdinalIgnoreCase)))
                         .ToList();
                 }
 
-                Customers = new ObservableCollection<Customer>(customers);
+                Customers = new ObservableCollection<CustomerListDTO>(
+                    customers.Select(customer => new CustomerListDTO
+                    {
+                        FirstName = customer.FirstName,
+                        LastName = customer.LastName,
+                        Email = customer.Email
+                    }));
             }
         }
         catch (Exception ex)
