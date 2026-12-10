@@ -10,237 +10,296 @@
              x:Class="Client.Views.CarDetailsView"
              x:DataType="vm:CarDetailsViewModel">
 
-  <Design.DataContext>
-    <vm:CarDetailsViewModel />
-  </Design.DataContext>
+       <Design.DataContext>
+              <vm:CarDetailsViewModel />
+       </Design.DataContext>
 
-  <Grid RowDefinitions="Auto,*">
+       <Grid RowDefinitions="Auto,*">
 
-    <TextBlock Grid.Row="0"
-               Classes="pageTitle"
-               Text="{Binding PageTitle}"
-               Margin="0 15 0 0" />
+              <TextBlock Grid.Row="0"
+                         Classes="pageTitle"
+                         Text="{Binding PageTitle}"
+                         Margin="0 15 0 0" />
 
-    <ScrollViewer Grid.Row="1"
-                  VerticalScrollBarVisibility="Auto"
-                  HorizontalScrollBarVisibility="Auto">
+              <ScrollViewer Grid.Row="1"
+                            VerticalScrollBarVisibility="Auto"
+                            HorizontalScrollBarVisibility="Auto">
 
-      <StackPanel>
+                     <StackPanel>
 
-        <Border HorizontalAlignment="Center"
-                VerticalAlignment="Center"
-                Padding="10 30">
+                            <Border HorizontalAlignment="Center"
+                                    VerticalAlignment="Center"
+                                    Padding="10 30">
 
-          <StackPanel>
+                                   <StackPanel>
 
-            <Grid RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto"
-                  ColumnDefinitions="200,300"
-                  RowSpacing="10"
-                  ColumnSpacing="10">
+                                          <Grid RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto"
+                                                ColumnDefinitions="200,300"
+                                                RowSpacing="10"
+                                                ColumnSpacing="10">
 
-              <Label Grid.Row="0"
-                     Grid.Column="0"
-                     Classes="form"
-                     HorizontalAlignment="Right"
-                     Content="Registreringsnummer" />
+                                                 <Label Grid.Row="0"
+                                                        Grid.Column="0"
+                                                        Classes="form"
+                                                        HorizontalAlignment="Right"
+                                                        Content="Registreringsnummer" />
 
-              <TextBox Grid.Row="0"
-                       Grid.Column="1"
-                       Classes="form"
-                       Text="{Binding Car.RegistrationNumber}" />
+                                                 <TextBox Grid.Row="0"
+                                                          Grid.Column="1"
+                                                          Classes="form"
+                                                          Text="{Binding Car.RegistrationNumber}" />
 
-              <Label Grid.Row="1"
-                     Grid.Column="0"
-                     Classes="form"
-                     HorizontalAlignment="Right"
-                     Content="Tillverkare" />
+                                                 <Label Grid.Row="1"
+                                                        Grid.Column="0"
+                                                        Classes="form"
+                                                        HorizontalAlignment="Right"
+                                                        Content="Tillverkare" />
 
-              <ComboBox Grid.Row="1"
-                        Grid.Column="1"
-                        Classes="form"
-                        ItemsSource="{Binding Manufacturers}"
-                        SelectedItem="{Binding SelectedManufacturer}">
-                <ComboBox.ItemTemplate>
-                  <DataTemplate>
-                    <TextBlock Text="{Binding Name}" />
-                  </DataTemplate>
-                </ComboBox.ItemTemplate>
-              </ComboBox>
+                                                 <ComboBox Grid.Row="1"
+                                                           Grid.Column="1"
+                                                           Classes="form"
+                                                           ItemsSource="{Binding Manufacturers}"
+                                                           SelectedItem="{Binding SelectedManufacturer}">
+                                                        <ComboBox.ItemTemplate>
+                                                               <DataTemplate>
+                                                                      <TextBlock Text="{Binding Name}" />
+                                                               </DataTemplate>
+                                                        </ComboBox.ItemTemplate>
+                                                 </ComboBox>
 
-              <Label Grid.Row="2"
-                     Grid.Column="0"
-                     Classes="form"
-                     HorizontalAlignment="Right"
-                     Content="Modell" />
+                                                 <Label Grid.Row="2"
+                                                        Grid.Column="0"
+                                                        Classes="form"
+                                                        HorizontalAlignment="Right"
+                                                        Content="Modell" />
 
-              <TextBox Grid.Row="2"
-                       Grid.Column="1"
-                       Classes="form"
-                       Text="{Binding Car.Model}" />
+                                                 <TextBox Grid.Row="2"
+                                                          Grid.Column="1"
+                                                          Classes="form"
+                                                          Text="{Binding Car.Model}" />
 
-              <Label Grid.Row="3"
-                     Grid.Column="0"
-                     Classes="form"
-                     HorizontalAlignment="Right"
-                     Content="Modellår" />
+                                                 <Label Grid.Row="3"
+                                                        Grid.Column="0"
+                                                        Classes="form"
+                                                        HorizontalAlignment="Right"
+                                                        Content="Modellår" />
 
-              <TextBox Grid.Row="3"
-                       Grid.Column="1"
-                       Classes="form"
-                       Text="{Binding Car.ModelYear}" />
+                                                 <TextBox Grid.Row="3"
+                                                          Grid.Column="1"
+                                                          Classes="form"
+                                                          Text="{Binding Car.ModelYear}" />
 
-              <Label Grid.Row="4"
-                     Grid.Column="0"
-                     Classes="form"
-                     HorizontalAlignment="Right"
-                     Content="Färg" />
+                                                 <Label Grid.Row="4"
+                                                        Grid.Column="0"
+                                                        Classes="form"
+                                                        HorizontalAlignment="Right"
+                                                        Content="Färg" />
 
-              <TextBox Grid.Row="4"
-                       Grid.Column="1"
-                       Classes="form"
-                       Text="{Binding Car.Color}" />
+                                                 <TextBox Grid.Row="4"
+                                                          Grid.Column="1"
+                                                          Classes="form"
+                                                          Text="{Binding Car.Color}" />
 
-              <Label Grid.Row="5"
-                     Grid.Column="0"
-                     Classes="form"
-                     HorizontalAlignment="Right"
-                     Content="Antal dörrar" />
+                                                 <Label Grid.Row="5"
+                                                        Grid.Column="0"
+                                                        Classes="form"
+                                                        HorizontalAlignment="Right"
+                                                        Content="Antal dörrar" />
 
-              <TextBox Grid.Row="5"
-                       Grid.Column="1"
-                       Classes="form"
-                       Text="{Binding Car.Doors}" />
+                                                 <TextBox Grid.Row="5"
+                                                          Grid.Column="1"
+                                                          Classes="form"
+                                                          Text="{Binding Car.Doors}" />
 
-              <Label Grid.Row="6"
-                     Grid.Column="0"
-                     Classes="form"
-                     HorizontalAlignment="Right"
-                     Content="Vinterdäck" />
+                                                 <Label Grid.Row="6"
+                                                        Grid.Column="0"
+                                                        Classes="form"
+                                                        HorizontalAlignment="Right"
+                                                        Content="Vinterdäck" />
 
-              <CheckBox Grid.Row="6"
-                        Grid.Column="1"
-                        IsChecked="{Binding Car.HasWinterTires}"
-                        VerticalAlignment="Center" />
+                                                 <CheckBox Grid.Row="6"
+                                                           Grid.Column="1"
+                                                           IsChecked="{Binding Car.HasWinterTires}"
+                                                           VerticalAlignment="Center" />
 
-              <Label Grid.Row="7"
-                     Grid.Column="0"
-                     Classes="form"
-                     HorizontalAlignment="Right"
-                     Content="Sommardäck" />
+                                                 <Label Grid.Row="7"
+                                                        Grid.Column="0"
+                                                        Classes="form"
+                                                        HorizontalAlignment="Right"
+                                                        Content="Sommardäck" />
 
-              <CheckBox Grid.Row="7"
-                        Grid.Column="1"
-                        IsChecked="{Binding Car.HasSummerTires}"
-                        VerticalAlignment="Center" />
+                                                 <CheckBox Grid.Row="7"
+                                                           Grid.Column="1"
+                                                           IsChecked="{Binding Car.HasSummerTires}"
+                                                           VerticalAlignment="Center" />
 
-              <Label Grid.Row="8"
-                     Grid.Column="0"
-                     Classes="form"
-                     HorizontalAlignment="Right"
-                     Content="Antal nycklar" />
+                                                 <Label Grid.Row="8"
+                                                        Grid.Column="0"
+                                                        Classes="form"
+                                                        HorizontalAlignment="Right"
+                                                        Content="Antal nycklar" />
 
-              <TextBox Grid.Row="8"
-                       Grid.Column="1"
-                       Classes="form"
-                       Text="{Binding Car.NumberOfKeys}" />
+                                                 <TextBox Grid.Row="8"
+                                                          Grid.Column="1"
+                                                          Classes="form"
+                                                          Text="{Binding Car.NumberOfKeys}" />
 
-              <Label Grid.Row="9"
-                     Grid.Column="0"
-                     Classes="form"
-                     HorizontalAlignment="Right"
-                     Content="Alla nycklar" />
+                                                 <Label Grid.Row="9"
+                                                        Grid.Column="0"
+                                                        Classes="form"
+                                                        HorizontalAlignment="Right"
+                                                        Content="Alla nycklar" />
 
-              <CheckBox Grid.Row="9"
-                        Grid.Column="1"
-                        IsChecked="{Binding Car.HasAllKeys}"
-                        VerticalAlignment="Center" />
+                                                 <CheckBox Grid.Row="9"
+                                                           Grid.Column="1"
+                                                           IsChecked="{Binding Car.HasAllKeys}"
+                                                           VerticalAlignment="Center" />
 
-              <Label Grid.Row="10"
-                     Grid.Column="0"
-                     Classes="form"
-                     HorizontalAlignment="Right"
-                     Content="Inköpspris" />
+                                                 <Label Grid.Row="10"
+                                                        Grid.Column="0"
+                                                        Classes="form"
+                                                        HorizontalAlignment="Right"
+                                                        Content="Inköpspris" />
 
-              <TextBox Grid.Row="10"
-                       Grid.Column="1"
-                       Classes="form"
-                       Text="{Binding Car.PurchasePrice}" />
+                                                 <TextBox Grid.Row="10"
+                                                          Grid.Column="1"
+                                                          Classes="form"
+                                                          Text="{Binding Car.PurchasePrice}" />
 
-              <Label Grid.Row="11"
-                     Grid.Column="0"
-                     Classes="form"
-                     HorizontalAlignment="Right"
-                     Content="Försäljningspris" />
+                                                 <Label Grid.Row="11"
+                                                        Grid.Column="0"
+                                                        Classes="form"
+                                                        HorizontalAlignment="Right"
+                                                        Content="Försäljningspris" />
 
-              <TextBox Grid.Row="11"
-                       Grid.Column="1"
-                       Classes="form"
-                       Text="{Binding Car.SellingPrice}" />
+                                                 <TextBox Grid.Row="11"
+                                                          Grid.Column="1"
+                                                          Classes="form"
+                                                          Text="{Binding Car.SellingPrice}" />
 
-            </Grid>
+                                          </Grid>
 
-            <StackPanel Orientation="Horizontal"
-                        Spacing="20"
-                        HorizontalAlignment="Center"
-                        Margin="0 30 0 0">
 
-              <Button Classes="form"
-                      Command="{Binding $parent[Window].((vm:MainViewModel)DataContext).GoToCarsCommand}">
-                <Label Content="Tillbaka"
-                       VerticalAlignment="Center" />
-              </Button>
+                                          <TextBlock Text="Köp- och säljhistorik"
+                                                     FontSize="18"
+                                                     FontWeight="Bold"
+                                                     Margin="0 25 0 10" />
 
-              <Button Classes="form"
-                      Command="{Binding SaveCommand}">
-                <Label Content="Spara"
-                       VerticalAlignment="Center" />
-              </Button>
+                                          <TextBlock Text="Det finns inga registrerade köp eller försäljningar för bilen."
+                                                     IsVisible="{Binding !HasTransactions}"
+                                                     Opacity="0.7"
+                                                     Margin="0 5 0 15" />
 
-            </StackPanel>
+                                          <Grid ColumnDefinitions="120,150,*,130"
+                                                ColumnSpacing="15"
+                                                IsVisible="{Binding HasTransactions}">
 
-          </StackPanel>
-        </Border>
-      </StackPanel>
-    </ScrollViewer>
-    <ProgressBar Grid.Row="0"
-                 IsIndeterminate="True"
-                 Height="4"
-                 VerticalAlignment="Top"
-                 IsVisible="{Binding $parent[Window].((vm:MainViewModel)DataContext).IsBusy}" />
-    <Popup IsOpen="{Binding ShowDialog}"
-           Placement="Center">
+                                                 <TextBlock Grid.Column="0"
+                                                            Text="Datum"
+                                                            FontWeight="Bold" />
 
-      <Border Padding="30"
-              Background="{DynamicResource WarningPopUpGradient}"
-              BorderBrush="{DynamicResource White-100}"
-              BorderThickness="2"
-              CornerRadius="30">
+                                                 <TextBlock Grid.Column="1"
+                                                            Text="Händelse"
+                                                            FontWeight="Bold" />
 
-        <StackPanel Spacing="20">
+                                                 <TextBlock Grid.Column="2"
+                                                            Text="Kund"
+                                                            FontWeight="Bold" />
 
-          <TextBlock Padding="20"
-                     Text="Vill du spara ändringarna?"
-                     Foreground="{DynamicResource danger}"
-                     FontSize="24"
-                     TextWrapping="Wrap" />
+                                                 <TextBlock Grid.Column="3"
+                                                            Text="Pris"
+                                                            FontWeight="Bold" />
 
-          <StackPanel Orientation="Horizontal"
-                      Spacing="20"
-                      HorizontalAlignment="Center">
+                                          </Grid>
 
-            <Button Classes="Warning"
-                    Content="Avbryt"
-                    Command="{Binding CancelCommand}" />
+                                          <ItemsControl ItemsSource="{Binding Transactions}"
+                                                        IsVisible="{Binding HasTransactions}">
+                                                 <ItemsControl.ItemTemplate>
+                                                        <DataTemplate>
+                                                               <Grid ColumnDefinitions="120,150,*,130"
+                                                                     ColumnSpacing="15"
+                                                                     Margin="0 5">
 
-            <Button Classes="Warning"
-                    Content="Spara"
-                    Command="{Binding ConfirmCommand}" />
+                                                                      <TextBlock Grid.Column="0"
+                                                                                 Text="{Binding Date}" />
 
-          </StackPanel>
+                                                                      <TextBlock Grid.Column="1"
+                                                                                 Text="{Binding Transaction}" />
 
-        </StackPanel>
-      </Border>
-    </Popup>
+                                                                      <TextBlock Grid.Column="2"
+                                                                                 Text="{Binding Customer}" />
 
-  </Grid>
+                                                                      <TextBlock Grid.Column="3"
+                                                                                 Text="{Binding Price}" />
+
+                                                               </Grid>
+                                                        </DataTemplate>
+                                                 </ItemsControl.ItemTemplate>
+                                          </ItemsControl>
+
+
+                                          <StackPanel Orientation="Horizontal"
+                                                      Spacing="20"
+                                                      HorizontalAlignment="Center"
+                                                      Margin="0 30 0 0">
+
+                                                 <Button Classes="form"
+                                                         Command="{Binding $parent[Window].((vm:MainViewModel)DataContext).GoToCarsCommand}">
+                                                        <Label Content="Tillbaka"
+                                                               VerticalAlignment="Center" />
+                                                 </Button>
+
+                                                 <Button Classes="form"
+                                                         Command="{Binding SaveCommand}">
+                                                        <Label Content="Spara"
+                                                               VerticalAlignment="Center" />
+                                                 </Button>
+
+                                          </StackPanel>
+
+                                   </StackPanel>
+                            </Border>
+                     </StackPanel>
+              </ScrollViewer>
+              <ProgressBar Grid.Row="0"
+                           IsIndeterminate="True"
+                           Height="4"
+                           VerticalAlignment="Top"
+                           IsVisible="{Binding $parent[Window].((vm:MainViewModel)DataContext).IsBusy}" />
+              <Popup IsOpen="{Binding ShowDialog}"
+                     Placement="Center">
+
+                     <Border Padding="30"
+                             Background="{DynamicResource WarningPopUpGradient}"
+                             BorderBrush="{DynamicResource White-100}"
+                             BorderThickness="2"
+                             CornerRadius="30">
+
+                            <StackPanel Spacing="20">
+
+                                   <TextBlock Padding="20"
+                                              Text="Vill du spara ändringarna?"
+                                              Foreground="{DynamicResource danger}"
+                                              FontSize="24"
+                                              TextWrapping="Wrap" />
+
+                                   <StackPanel Orientation="Horizontal"
+                                               Spacing="20"
+                                               HorizontalAlignment="Center">
+
+                                          <Button Classes="Warning"
+                                                  Content="Avbryt"
+                                                  Command="{Binding CancelCommand}" />
+
+                                          <Button Classes="Warning"
+                                                  Content="Spara"
+                                                  Command="{Binding ConfirmCommand}" />
+
+                                   </StackPanel>
+
+                            </StackPanel>
+                     </Border>
+              </Popup>
+
+       </Grid>
 </UserControl>
