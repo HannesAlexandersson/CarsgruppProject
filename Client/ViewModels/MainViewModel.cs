@@ -49,6 +49,12 @@ public partial class MainViewModel : ViewModelBase
         CurrentView = _pageViewFactory!.LoadPageViewModel(Enums.PageViewsEnum.EditCar);
         await ((CarDetailsViewModel)CurrentView).Init(carId);
     }
+    [RelayCommand]
+    private async Task GoToAddCar()
+    {
+        CurrentView = _pageViewFactory!.LoadPageViewModel(Enums.PageViewsEnum.AddCar);
+        await ((AddCarViewModel)CurrentView).Init();
+    }
 
 
 }

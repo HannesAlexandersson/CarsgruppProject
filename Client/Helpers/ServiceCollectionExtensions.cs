@@ -25,6 +25,7 @@ public static class ServiceCollectionExtensions
         collection.AddTransient<CustomersViewModel>();
         collection.AddTransient<CustomerDetailsViewModel>();
         collection.AddTransient<CarDetailsViewModel>();
+        collection.AddTransient<AddCarViewModel>();
 
         collection.AddScoped(typeof(IGenericRepository<>), typeof(GenericRepository<>));
 
@@ -35,6 +36,7 @@ public static class ServiceCollectionExtensions
             PageViewsEnum.Customers => c.GetRequiredService<CustomersViewModel>(),
             PageViewsEnum.EditCustomer => c.GetRequiredService<CustomerDetailsViewModel>(),
             PageViewsEnum.EditCar => c.GetRequiredService<CarDetailsViewModel>(),
+            PageViewsEnum.AddCar => c.GetRequiredService<AddCarViewModel>(),
             _ => throw new InvalidOperationException()
         });
     }

@@ -3,6 +3,8 @@
   <!-- Add Resources Here -->
   <Color x:Key="PrimaryForegroundColor">#EAE8E8</Color>
   <Color x:Key="PrimaryBackgroundColor">#04041F</Color>
+  <Color x:Key="BtnBackgroundColor">#0A0A51</Color>
+
   <Color x:Key="DangerColor">#940202</Color>
   <Color x:Key="WarningColor">#F45906</Color>
   <Color x:Key="ConfirmColor">#04C004</Color>

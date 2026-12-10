@@ -14,20 +14,23 @@
   <StackPanel>
     <TextBlock Classes="pageTitle"
                Text="{Binding PageTitle}" />
-
-    <TextBox Text="{Binding SearchValue}"
-             PlaceholderText="Sök efter bil"
-             HorizontalAlignment="Left"
-             Width="600"
-             Padding="10"
-             FontSize="20"
-             FontWeight="SemiBold">
-      <TextBox.KeyBindings>
-        <KeyBinding Command="{Binding SearchCommand}"
-                    Gesture="Enter" />
-      </TextBox.KeyBindings>
-    </TextBox>
-
+    <StackPanel Orientation="Horizontal"
+                Spacing="10">
+      <TextBox Text="{Binding SearchValue}"
+               PlaceholderText="Sök efter bil"
+               HorizontalAlignment="Left"
+               Width="600"
+               Padding="10"
+               FontSize="20"
+               FontWeight="SemiBold">
+        <TextBox.KeyBindings>
+          <KeyBinding Command="{Binding SearchCommand}"
+                      Gesture="Enter" />
+        </TextBox.KeyBindings>
+      </TextBox>
+      <Button Content="Lägg till ny"
+              Command="{Binding $parent[Window].((vm:MainViewModel)DataContext).GoToAddCarCommand}" />
+    </StackPanel>
 
 
     <ScrollViewer HorizontalScrollBarVisibility="Auto"
