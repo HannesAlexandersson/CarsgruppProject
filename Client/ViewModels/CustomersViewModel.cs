@@ -7,6 +7,7 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Core.Entities;
 using Core.Interfaces;
+using Core.Specifications;
 
 namespace Client.ViewModels;
 
@@ -16,7 +17,7 @@ public partial class CustomersViewModel : ViewModelBase
     private readonly MainViewModel? _mainWindowViewModel;
 
 
-    private string _customerId = string.Empty;
+    private int _customerId;
 
     [ObservableProperty]
     public partial bool ShowDialog { get; set; }
@@ -57,7 +58,7 @@ public partial class CustomersViewModel : ViewModelBase
     {
         try
         {
-            _customerId = id.ToString();
+            _customerId = id;
             _mainWindowViewModel!.IsBusy = true;
             ShowDialog = true;
         }
@@ -71,7 +72,33 @@ public partial class CustomersViewModel : ViewModelBase
     private async Task Confirm()
     {
         ShowDialog = false;
-        _mainWindowViewModel!.IsBusy = false;
+
+        try
+        {
+            _mainWindowViewModel!.IsBusy = true;
+
+            var customers = await _customerRepo!.ListAsync(new CustomerSpecification());
+
+            var customer = customers.FirstOrDefault(c => c.Id == _customerId);
+
+            if (customer is not null)
+            {
+                customer.Addresses.Clear();
+
+                _customerRepo.Delete(customer);
+                await _customerRepo!.SaveAllAsync();
+
+                await LoadCustomers();
+            }
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine(ex.ToString());
+        }
+        finally
+        {
+            _mainWindowViewModel!.IsBusy = false;
+        }
     }
 
     [RelayCommand]
@@ -120,7 +147,9 @@ public partial class CustomersViewModel : ViewModelBase
         }
         catch (Exception ex)
         {
-            Console.WriteLine(ex.Message);
+            Console.WriteLine(ex.ToString());
+            Console.WriteLine("INNER EXCEPTION:");
+            Console.WriteLine(ex.InnerException?.ToString());
         }
         finally
         {

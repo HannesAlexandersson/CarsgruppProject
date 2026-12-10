@@ -234,3 +234,45 @@ WHERE
             ma.manufacturer_id = m.id
             AND ma.address_id = a.id
     );
+/* // add back volvo after testing delete */
+INSERT INTO
+    cars (
+        model,
+        modelyear,
+        registrationnumber,
+        color,
+        doors,
+        purchaseprice,
+        sellingprice,
+        haswintertires,
+        hassummertires,
+        numberofkeys,
+        hasallkeys,
+        manufacturer_id
+    )
+SELECT 'V60', 2021, 'ABC12D', 'Grå', 5, 185000.00, 219900.00, TRUE, TRUE, 2, TRUE, m.id
+FROM manufacturers m
+WHERE
+    m.manufacturername = 'Volvo'
+    AND NOT EXISTS (
+        SELECT 1
+        FROM cars c
+        WHERE
+            c.registrationnumber = 'ABC12D'
+    );
+/* // add back johan after testing delete */
+INSERT INTO
+    customers (
+        firstname,
+        lastname,
+        email,
+        phone
+    )
+SELECT 'Johan', 'Berg', 'johan.berg@example.com', '0704567890'
+WHERE
+    NOT EXISTS (
+        SELECT 1
+        FROM customers
+        WHERE
+            email = 'johan.berg@example.com'
+    );

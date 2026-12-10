@@ -26,7 +26,8 @@ public partial class CarsViewModel : ViewModelBase
     /*  [ObservableProperty]
      public partial ObservableCollection<CarListDto> Cars { get; set; } = []; */ // TODO:when we have the DTO's uncomment this!!!
     [ObservableProperty]
-    public partial ObservableCollection<Car> Cars { get; set; } = []; // instead of this
+    public partial ObservableCollection<Car> Cars { get; set; } = [];
+
     public CarsViewModel()
     {
         PageTitle = "Cars";
@@ -56,7 +57,6 @@ public partial class CarsViewModel : ViewModelBase
             _carId = id;
             _mainWindowViewModel!.IsBusy = true;
             ShowDialog = true;
-            // TODO: add delete logic
         }
         catch (Exception ex)
         {
@@ -68,7 +68,29 @@ public partial class CarsViewModel : ViewModelBase
     private async Task Confirm()
     {
         ShowDialog = false;
-        _mainWindowViewModel!.IsBusy = false;
+
+        try
+        {
+            _mainWindowViewModel!.IsBusy = true;
+
+            var car = await _carRepo!.FindByIdAsync(_carId);
+
+            if (car is not null)
+            {
+                _carRepo.Delete(car);
+                await _carRepo.SaveAllAsync();
+
+                await LoadCars();
+            }
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine(ex.Message);
+        }
+        finally
+        {
+            _mainWindowViewModel!.IsBusy = false;
+        }
     }
 
     [RelayCommand]
