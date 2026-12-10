@@ -1,6 +1,7 @@
 
 using System;
 using System.Collections.ObjectModel;
+using System.Linq;
 using System.Threading.Tasks;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
@@ -14,7 +15,7 @@ public partial class CarsViewModel : ViewModelBase
 {
     private readonly IGenericRepository<Car>? _carRepo;
     private readonly MainViewModel? _mainWindowViewModel;
-    private string _carId = string.Empty;
+    private int _carId;
 
     [ObservableProperty]
     public partial bool ShowDialog { get; set; }
@@ -48,18 +49,18 @@ public partial class CarsViewModel : ViewModelBase
     }
 
     [RelayCommand]
-    private async Task Delete(string id)
+    private async Task Delete(int id)
     {
         try
         {
             _carId = id;
             _mainWindowViewModel!.IsBusy = true;
             ShowDialog = true;
-            // TODO add delete logic IE delete from db
+            // TODO: add delete logic
         }
         catch (Exception ex)
         {
-            Console.Write(ex.Message);
+            Console.WriteLine(ex.Message);
         }
     }
 
@@ -98,7 +99,18 @@ public partial class CarsViewModel : ViewModelBase
             if (_carRepo is not null)
             {
                 var cars = await _carRepo.ListAsync(new CarSpecification());
-                // OBS ListAllAsync WONT load the manufacturers!!
+
+                if (!string.IsNullOrWhiteSpace(SearchValue))
+                {
+                    cars = cars
+                        .Where(c =>
+                            c.RegistrationNumber.Contains(SearchValue, StringComparison.OrdinalIgnoreCase) ||
+                            c.Manufacturer.Name.Contains(SearchValue, StringComparison.OrdinalIgnoreCase) ||
+                            c.Model.Contains(SearchValue, StringComparison.OrdinalIgnoreCase) ||
+                            c.Color.Contains(SearchValue, StringComparison.OrdinalIgnoreCase))
+                        .ToList();
+                }
+
                 Cars = new ObservableCollection<Car>(cars);
             }
         }

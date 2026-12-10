@@ -29,17 +29,18 @@
     </TextBox>
 
 
+
     <ScrollViewer HorizontalScrollBarVisibility="Auto"
                   VerticalScrollBarVisibility="Disabled">
 
-      <StackPanel Width="1530">
+      <StackPanel>
 
         <!-- Column headers -->
         <Border BorderBrush="White"
                 BorderThickness="0 0 0 1"
                 Padding="0 50 0 5">
 
-          <Grid ColumnDefinitions="110,160,150,100,110,80,160,160,145,125,110,110,65,65">
+          <Grid ColumnDefinitions="110,160,150,100,110,80,160,160,145,125,110,110,70,70">
 
             <Label Grid.Column="0" Content="RegNum" />
             <Label Grid.Column="1" Content="Tillverkare" />
@@ -53,72 +54,46 @@
             <Label Grid.Column="9" Content="Alla nycklar" />
             <Label Grid.Column="10" Content="Köppris" HorizontalAlignment="Right" />
             <Label Grid.Column="11" Content="Säljpris" HorizontalAlignment="Right" />
-            <Label Grid.Column="12" HorizontalAlignment="Center"  />
-            <Label Grid.Column="13" HorizontalAlignment="Center"  />
+            <Label Grid.Column="12" />
+            <Label Grid.Column="13" />
 
           </Grid>
         </Border>
 
-
+        <!-- Car rows -->
         <ScrollViewer Height="400"
                       VerticalScrollBarVisibility="Auto"
                       HorizontalScrollBarVisibility="Disabled">
 
           <ItemsControl ItemsSource="{Binding Cars}"
+                        HorizontalAlignment="Left"
                         Margin="0 10 0 0">
 
             <ItemsControl.ItemTemplate>
               <DataTemplate>
 
-                <Grid ColumnDefinitions="110,160,150,100,110,80,160,160,145,125,110,110,65,65">
+                <Grid ColumnDefinitions="110,160,150,100,110,80,160,160,145,125,110,110,70,70">
 
-                  <Label Grid.Column="0"
-                         Content="{Binding RegistrationNumber}" />
-
-                  <Label Grid.Column="1"
-                         Content="{Binding Manufacturer.Name}" />
-
-                  <Label Grid.Column="2"
-                         Content="{Binding Model}" />
-
-                  <Label Grid.Column="3"
-                         Content="{Binding ModelYear}" />
-
-                  <Label Grid.Column="4"
-                         Content="{Binding Color}" />
-
-                  <Label Grid.Column="5"
-                         Content="{Binding Doors}" />
-
-                  <Label Grid.Column="6"
-                         Content="{Binding HasWinterTires}" />
-
-                  <Label Grid.Column="7"
-                         Content="{Binding HasSummerTires}" />
-
-                  <Label Grid.Column="8"
-                         Content="{Binding NumberOfKeys}" />
-
-                  <Label Grid.Column="9"
-                         Content="{Binding HasAllKeys}" />
-
-                  <Label Grid.Column="10"
-                         Content="{Binding PurchasePrice}"
-                         HorizontalAlignment="Right" />
-
-                  <Label Grid.Column="11"
-                         Content="{Binding SellingPrice}"
-                         HorizontalAlignment="Right" />
+                  <Label Grid.Column="0" Content="{Binding RegistrationNumber}" />
+                  <Label Grid.Column="1" Content="{Binding Manufacturer.Name}" />
+                  <Label Grid.Column="2" Content="{Binding Model}" />
+                  <Label Grid.Column="3" Content="{Binding ModelYear}" />
+                  <Label Grid.Column="4" Content="{Binding Color}" />
+                  <Label Grid.Column="5" Content="{Binding Doors}" />
+                  <Label Grid.Column="6" Content="{Binding HasWinterTires}" />
+                  <Label Grid.Column="7" Content="{Binding HasSummerTires}" />
+                  <Label Grid.Column="8" Content="{Binding NumberOfKeys}" />
+                  <Label Grid.Column="9" Content="{Binding HasAllKeys}" />
+                  <Label Grid.Column="10" Content="{Binding PurchasePrice}" HorizontalAlignment="Right" />
+                  <Label Grid.Column="11" Content="{Binding SellingPrice}" HorizontalAlignment="Right" />
 
                   <Button Grid.Column="12"
                           Classes="icon-edit"
                           Command="{Binding $parent[UserControl].DataContext.EditCommand}"
-                          CommandParameter="{Binding Id}"
-                          HorizontalAlignment="Center" />
+                          CommandParameter="{Binding Id}" />
 
                   <Button Grid.Column="13"
                           Classes="icon-delete"
-                          HorizontalAlignment="Center"
                           Command="{Binding $parent[UserControl].DataContext.DeleteCommand}"
                           CommandParameter="{Binding Id}" />
 
@@ -126,7 +101,6 @@
 
               </DataTemplate>
             </ItemsControl.ItemTemplate>
-
           </ItemsControl>
         </ScrollViewer>
 
