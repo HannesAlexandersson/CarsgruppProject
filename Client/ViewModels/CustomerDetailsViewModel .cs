@@ -8,6 +8,7 @@ using Core.Interfaces;
 using Core.Specifications;
 using System;
 using System.Collections.Generic;
+using Core.Enums;
 
 
 namespace Client.ViewModels;
@@ -20,6 +21,7 @@ public partial class CustomerDetailsViewModel : ViewModelBase
     private readonly IGenericRepository<PostalCode>? _postalCodeRepo;
     private readonly IGenericRepository<City>? _cityRepo;
     private int _customerId;
+    public bool HasTransactions => Transactions.Count > 0;
     [ObservableProperty]
     public partial bool ShowDialog { get; set; }
     [ObservableProperty]
@@ -27,7 +29,6 @@ public partial class CustomerDetailsViewModel : ViewModelBase
 
     [ObservableProperty]
     public partial ObservableCollection<EditableAddress> Addresses { get; set; } = [];
-
     public class EditableAddress
     {
         public int OriginalAddressId { get; set; }
@@ -174,6 +175,24 @@ public partial class CustomerDetailsViewModel : ViewModelBase
         var customers = await _customerRepo!.ListAsync(new CustomerSpecification());
         Customer = customers.FirstOrDefault(c => c.Id == customerId)!;
 
+        Transactions = new ObservableCollection<CustomerTransactionRow>(
+            Customer.CarTransactions
+                .OrderByDescending(t => t.TransactionDate)
+                .Select(t => new CustomerTransactionRow
+                {
+                    Date = t.TransactionDate.ToString("yyyy-MM-dd"),
+
+                    Transaction = t.TransactionType == TransactionTypeEnum.sälj
+                        ? "Sålde bil"
+                        : "Köpte bil",
+
+                    Car = $"{t.Car.Manufacturer.Name} {t.Car.Model} ({t.Car.RegistrationNumber})",
+
+                    Price = $"{t.Price:N0} kr"
+                }));
+
+        OnPropertyChanged(nameof(HasTransactions));
+
         Addresses = new ObservableCollection<EditableAddress>(
             Customer.Addresses.Select(a => new EditableAddress
             {
@@ -186,4 +205,15 @@ public partial class CustomerDetailsViewModel : ViewModelBase
             }));
     }
 
+    public class CustomerTransactionRow
+    {
+        public string Date { get; set; } = string.Empty;
+        public string Transaction { get; set; } = string.Empty;
+        public string Car { get; set; } = string.Empty;
+
+        public string Price { get; set; } = string.Empty;
+    }
+
+    [ObservableProperty]
+    public partial ObservableCollection<CustomerTransactionRow> Transactions { get; set; } = [];
 }

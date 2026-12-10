@@ -32,6 +32,7 @@
     <Setter Property="MaxWidth" Value="50"/>
     <Setter Property="FontFamily" Value="{DynamicResource IconFont}" />
     <Setter Property="Foreground" Value="{DynamicResource Confirm}" />
+    <Setter Property="Background" Value="Transparent" />
     <Setter Property="Content" Value="&#xe3b4;" />
     <Setter Property="HorizontalContentAlignment" Value="Center"/>
     <Setter Property="BorderThickness" Value="0" />
@@ -47,6 +48,7 @@
     <Setter Property="MinWidth" Value="30"/>
     <Setter Property="MaxWidth" Value="50"/>
     <Setter Property="FontFamily" Value="{DynamicResource IconFont}" />
+    <Setter Property="Background" Value="Transparent" />
     <Setter Property="Foreground" Value="{DynamicResource Danger}" />
     <Setter Property="Content" Value="&#xe4a6;" />
     <Setter Property="HorizontalContentAlignment" Value="Center"/>
