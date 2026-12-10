@@ -1,14 +1,14 @@
 
+using Client.DTOs;
 using Core.Entities;
 
-namespace Client.Extensions;
+namespace Client.Mappings;
 
 public static class CarMapping
 {
-    // TODO uncomment when DTO exist
-    /*  public static CarListDto MapTo(this Car car)
+    public static CarsListDTO MapTo(this Car car)
      {
-         return new CarListDto
+         return new CarsListDTO
          {
              Id = car.Id,
              Model = car.Model,
@@ -24,5 +24,5 @@ public static class CarMapping
              HasAllKeys = car.HasAllKeys,
              Manufacturer = car.Manufacturer is null ? "Saknas" : car.Manufacturer.Name
          };
-     } */
+     } 
 }
