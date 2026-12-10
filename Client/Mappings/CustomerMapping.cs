@@ -1,13 +1,13 @@
+using Client.DTOs;
 using Core.Entities;
 
-namespace Client.Extensions;
+namespace Client.Mappings;
 
 public static class CustomerMapping
 {
-    // TODO uncomment when DTO's exist!!
-    /*  public static CustomerListDto MapTo(this Customer customer)
+    public static CustomerListDTO MapTo(this Customer customer)
      {
-         return new CustomerListDto
+         return new CustomerListDTO
          {
              Id = customer.Id,
              FirstName = customer.FirstName,
@@ -15,5 +15,5 @@ public static class CustomerMapping
              Email = customer.Email,
              Phone = customer.Phone
          };
-     } */
+     } 
 }
