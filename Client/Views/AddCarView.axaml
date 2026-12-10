@@ -11,43 +11,6 @@
              x:Class="Client.Views.AddCarView"
              x:DataType="vm:AddCarViewModel">
 
-  <UserControl.Resources>
-    <ResourceDictionary>
-      <!-- Själva rutans fyllnadsfärg -->
-      <SolidColorBrush x:Key="CheckBoxCheckBackgroundFillUnchecked" Color="White" />
-      <SolidColorBrush x:Key="CheckBoxCheckBackgroundFillUncheckedPointerOver" Color="White" />
-      <SolidColorBrush x:Key="CheckBoxCheckBackgroundFillUncheckedPressed" Color="White" />
-      <SolidColorBrush x:Key="CheckBoxCheckBackgroundFillUncheckedDisabled" Color="White" />
-
-      <SolidColorBrush x:Key="CheckBoxCheckBackgroundFillChecked" Color="White" />
-      <SolidColorBrush x:Key="CheckBoxCheckBackgroundFillCheckedPointerOver" Color="White" />
-      <SolidColorBrush x:Key="CheckBoxCheckBackgroundFillCheckedPressed" Color="White" />
-      <SolidColorBrush x:Key="CheckBoxCheckBackgroundFillCheckedDisabled" Color="White" />
-
-      <SolidColorBrush x:Key="CheckBoxCheckBackgroundFillIndeterminate" Color="White" />
-
-      <!-- Kryssmarkeringens färg -->
-      <SolidColorBrush x:Key="CheckBoxCheckGlyphForegroundUnchecked" Color="Black" />
-      <SolidColorBrush x:Key="CheckBoxCheckGlyphForegroundUncheckedPointerOver" Color="Black" />
-      <SolidColorBrush x:Key="CheckBoxCheckGlyphForegroundUncheckedPressed" Color="Black" />
-      <SolidColorBrush x:Key="CheckBoxCheckGlyphForegroundUncheckedDisabled" Color="Black" />
-
-      <SolidColorBrush x:Key="CheckBoxCheckGlyphForegroundChecked" Color="Black" />
-      <SolidColorBrush x:Key="CheckBoxCheckGlyphForegroundCheckedPointerOver" Color="Black" />
-      <SolidColorBrush x:Key="CheckBoxCheckGlyphForegroundCheckedPressed" Color="Black" />
-      <SolidColorBrush x:Key="CheckBoxCheckGlyphForegroundCheckedDisabled" Color="Black" />
-
-      <SolidColorBrush x:Key="CheckBoxCheckGlyphForegroundIndeterminate" Color="Black" />
-    </ResourceDictionary>
-  </UserControl.Resources>
-
-  <UserControl.Styles>
-    <Style Selector="CheckBox">
-      <Setter Property="Foreground" Value="White" />
-
-    </Style>
-  </UserControl.Styles>
-
   <Design.DataContext>
     <vm:AddCarViewModel />
   </Design.DataContext>
@@ -68,7 +31,7 @@
           <StackPanel Spacing="15">
 
             <Grid ColumnDefinitions="200,250"
-                  RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto"
+                  RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto"
                   RowSpacing="12"
                   ColumnSpacing="10">
 
@@ -158,10 +121,13 @@
               <CheckBox Grid.Row="12" Grid.Column="1"
                         IsChecked="{Binding Car.HasSummerTires}" />
 
-            </Grid>
+              <TextBlock Grid.Row="13" Grid.Column="0"
+                         Text="Alla nycklar finns"
+                         VerticalAlignment="Center" />
+              <CheckBox Grid.Row="13" Grid.Column="1"
+                        IsChecked="{Binding Car.HasAllKeys}" />
 
-            <CheckBox Content="Alla nycklar finns"
-                      IsChecked="{Binding Car.HasAllKeys}" />
+            </Grid>
 
             <TextBlock Text="{Binding ErrorMessage}"
                        Foreground="Red"

@@ -16,6 +16,7 @@
         <StyleInclude Source="Assets/Styles/TextBoxStyles.axaml"></StyleInclude>
         <StyleInclude Source="Assets/Styles/AppStyles.axaml"></StyleInclude>
         <StyleInclude Source="Assets/Styles/ButtonStyles.axaml"></StyleInclude>
+        <StyleInclude Source="Assets/Styles/CheckBoxStyles.axaml" ></StyleInclude>
         <StyleInclude Source="Assets/Styles/MenuButtonStyles.axaml"></StyleInclude>
     </Application.Styles>
 
