@@ -18,18 +18,29 @@
                        Classes="pageTitle"
                        Text="{Binding PageTitle}"
                        Margin="0 15 0 0" />
-            <TextBox Text="{Binding SearchValue}"
-                     PlaceholderText="Sök efter kund"
-                     HorizontalAlignment="Left"
-                     Width="600"
-                     Padding="10"
-                     FontSize="20"
-                     FontWeight="SemiBold">
-                <TextBox.KeyBindings>
-                    <KeyBinding Command="{Binding SearchCommand}"
-                                Gesture="Enter" />
-                </TextBox.KeyBindings>
-            </TextBox>
+
+            <Grid ColumnDefinitions="Auto, Auto" ColumnSpacing="8">
+                <TextBox Grid.Column="0"
+                        Text="{Binding SearchValue}"
+                        PlaceholderText="Sök efter kund"
+                        HorizontalAlignment="Left"
+                        Width="600"
+                        Padding="10"
+                        FontSize="20"
+                        FontWeight="SemiBold">
+                    <TextBox.KeyBindings>
+                        <KeyBinding Command="{Binding SearchCommand}"
+                                    Gesture="Enter" />
+                    </TextBox.KeyBindings>
+                </TextBox>
+                    <Button Grid.Column="1"
+                        Classes="Button" 
+                        Content="Lägg till ny"
+                        VerticalAlignment = "Center"
+                        Padding="12, 6"
+                        Command="{Binding $parent[Window].((vm:MainViewModel)DataContext).GoToAddCustomerCommand}" />
+
+            </Grid>
         </StackPanel>
         <Grid Grid.Row="1">
 

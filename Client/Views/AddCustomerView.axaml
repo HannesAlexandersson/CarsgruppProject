@@ -1,0 +1,62 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm = "using:Client.ViewModels"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="Client.Views.AddCustomerView"
+             x:DataType="vm:AddCustomerViewModel">
+  
+
+    <Design.DataContext>
+      <vm:AddCustomerViewModel></vm:AddCustomerViewModel>
+    </Design.DataContext>
+
+
+    <StackPanel Margin="20" Spacing="15">
+      <TextBlock Classes="pageTitle" Text="{Binding PageTitle}"/>
+
+      <Border HorizontalAlignment="Center" 
+          Padding="25" 
+          BorderThickness="1" 
+          CornerRadius="10">
+
+        <StackPanel Spacing="15">
+          
+          <Grid ColumnDefinitions="200,250"
+                RowDefinitions="Auto,Auto,Auto"
+                RowSpacing="12"
+                ColumnSpacing="10">
+
+            <TextBlock Grid.Row="0" Grid.Column="0"
+                      Text="Förnamn"
+                      VerticalAlignment="Center"/>
+            <TextBox Grid.Row="0" Grid.Column="1"
+                      Text="{Binding FirstName}" />
+
+            <TextBlock Grid.Row="1" Grid.Column="0"
+                      Text="Efternamn"
+                      VerticalAlignment="Center"/>
+            <TextBox Grid.Row="1" Grid.Column="1"
+                      Text="{Binding LastName}" />
+
+            <TextBlock Grid.Row="2" Grid.Column="0"
+                      Text="E-post"
+                      VerticalAlignment="Center"/>
+            <TextBox Grid.Row="2" Grid.Column="1"
+                      Text="{Binding Email}" />
+          </Grid>
+
+          <Button Classes="Button" Content="Avbryt"
+                  Command="{Binding $parent[Window].((vm:MainViewModel)DataContext).GoToCustomersCommand}"/>
+          
+          <Button Classes="Button" Content="Spara"
+                  Command="{Binding SaveCommand}"/>
+        </StackPanel>
+      
+
+
+      </Border>
+    </StackPanel>
+
+</UserControl>
