@@ -1,3 +1,4 @@
+
 using System;
 using System.Collections.ObjectModel;
 using System.Linq;
@@ -5,6 +6,7 @@ using System.Threading.Tasks;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Core.Entities;
+using Core.Enums;
 using Core.Interfaces;
 using Core.Specifications;
 
@@ -29,6 +31,19 @@ public partial class CarDetailsViewModel : ViewModelBase
 
     [ObservableProperty]
     public partial bool ShowDialog { get; set; }
+
+    [ObservableProperty]
+    public partial ObservableCollection<CarTransactionRow> Transactions { get; set; } = [];
+
+    public bool HasTransactions => Transactions.Count > 0;
+
+    public class CarTransactionRow
+    {
+        public string Date { get; set; } = string.Empty;
+        public string Transaction { get; set; } = string.Empty;
+        public string Customer { get; set; } = string.Empty;
+        public string Price { get; set; } = string.Empty;
+    }
 
     public CarDetailsViewModel()
     {
@@ -61,7 +76,27 @@ public partial class CarDetailsViewModel : ViewModelBase
             Car = cars.FirstOrDefault(c => c.Id == _carId)!;
 
             if (Car is not null)
+            {
                 SelectedManufacturer = Car.Manufacturer;
+
+                Transactions = new ObservableCollection<CarTransactionRow>(
+                    Car.CarTransactions
+                        .OrderByDescending(t => t.TransactionDate)
+                        .Select(t => new CarTransactionRow
+                        {
+                            Date = t.TransactionDate.ToString("yyyy-MM-dd"),
+
+                            Transaction = t.TransactionType == TransactionTypeEnum.köp
+                                ? "Inköp"
+                                : "Försäljning",
+
+                            Customer = $"{t.Customer.FirstName} {t.Customer.LastName}",
+
+                            Price = $"{t.Price:N0} kr"
+                        }));
+
+                OnPropertyChanged(nameof(HasTransactions));
+            }
         }
         catch (Exception ex)
         {
