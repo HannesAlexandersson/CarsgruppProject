@@ -9,6 +9,7 @@ using Core.Entities;
 using Core.Interfaces;
 using Core.Specifications;
 
+
 namespace Client.ViewModels;
 
 public partial class CarsViewModel : ViewModelBase
@@ -24,7 +25,8 @@ public partial class CarsViewModel : ViewModelBase
     public partial string SearchValue { get; set; } = string.Empty;
 
     /*  [ObservableProperty]
-     public partial ObservableCollection<CarListDto> Cars { get; set; } = []; */ // TODO:when we have the DTO's uncomment this!!!
+    public partial ObservableCollection<CarListDto> Cars { get; set; } = []; */ // TODO: when we have the DTOs uncomment this!!!
+
     [ObservableProperty]
     public partial ObservableCollection<Car> Cars { get; set; } = [];
 
@@ -132,6 +134,11 @@ public partial class CarsViewModel : ViewModelBase
                             c.Color.Contains(SearchValue, StringComparison.OrdinalIgnoreCase))
                         .ToList();
                 }
+
+                // TODO: uncomment when DTOs exist
+                // Cars = new ObservableCollection<CarListDto>(
+                //     cars.Select(c => c.MapTo()).ToList()
+                // );
 
                 Cars = new ObservableCollection<Car>(cars);
             }
