@@ -1,6 +1,7 @@
 
 using System;
 using System.Collections.ObjectModel;
+using System.Linq;
 using System.Threading.Tasks;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
@@ -14,7 +15,7 @@ public partial class CarsViewModel : ViewModelBase
 {
     private readonly IGenericRepository<Car>? _carRepo;
     private readonly MainViewModel? _mainWindowViewModel;
-    private string _carId = string.Empty;
+    private int _carId;
 
     [ObservableProperty]
     public partial bool ShowDialog { get; set; }
@@ -25,7 +26,8 @@ public partial class CarsViewModel : ViewModelBase
     /*  [ObservableProperty]
      public partial ObservableCollection<CarListDto> Cars { get; set; } = []; */ // TODO:when we have the DTO's uncomment this!!!
     [ObservableProperty]
-    public partial ObservableCollection<Car> Cars { get; set; } = []; // instead of this
+    public partial ObservableCollection<Car> Cars { get; set; } = [];
+
     public CarsViewModel()
     {
         PageTitle = "Cars";
@@ -48,18 +50,17 @@ public partial class CarsViewModel : ViewModelBase
     }
 
     [RelayCommand]
-    private async Task Delete(string id)
+    private async Task Delete(int id)
     {
         try
         {
             _carId = id;
             _mainWindowViewModel!.IsBusy = true;
             ShowDialog = true;
-            // TODO add delete logic IE delete from db
         }
         catch (Exception ex)
         {
-            Console.Write(ex.Message);
+            Console.WriteLine(ex.Message);
         }
     }
 
@@ -67,7 +68,29 @@ public partial class CarsViewModel : ViewModelBase
     private async Task Confirm()
     {
         ShowDialog = false;
-        _mainWindowViewModel!.IsBusy = false;
+
+        try
+        {
+            _mainWindowViewModel!.IsBusy = true;
+
+            var car = await _carRepo!.FindByIdAsync(_carId);
+
+            if (car is not null)
+            {
+                _carRepo.Delete(car);
+                await _carRepo.SaveAllAsync();
+
+                await LoadCars();
+            }
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine(ex.Message);
+        }
+        finally
+        {
+            _mainWindowViewModel!.IsBusy = false;
+        }
     }
 
     [RelayCommand]
@@ -79,17 +102,9 @@ public partial class CarsViewModel : ViewModelBase
     }
 
     [RelayCommand]
-    private async Task Edit(int id)
+    private void Edit(int id)
     {
-        var car = await _carRepo!.FindByIdAsync(id);
-        if (car is not null)
-        {
-            Console.WriteLine(car.Model); // TODO Add view singular view for cars
-        }
-        else
-        {
-            Console.WriteLine("Hittade inget!!!");
-        }
+        _mainWindowViewModel!.GoToCarDetailsCommand.Execute(id);
     }
 
     private async void Init()
@@ -106,7 +121,18 @@ public partial class CarsViewModel : ViewModelBase
             if (_carRepo is not null)
             {
                 var cars = await _carRepo.ListAsync(new CarSpecification());
-                // OBS ListAllAsync WONT load the manufacturers!!
+
+                if (!string.IsNullOrWhiteSpace(SearchValue))
+                {
+                    cars = cars
+                        .Where(c =>
+                            c.RegistrationNumber.Contains(SearchValue, StringComparison.OrdinalIgnoreCase) ||
+                            c.Manufacturer.Name.Contains(SearchValue, StringComparison.OrdinalIgnoreCase) ||
+                            c.Model.Contains(SearchValue, StringComparison.OrdinalIgnoreCase) ||
+                            c.Color.Contains(SearchValue, StringComparison.OrdinalIgnoreCase))
+                        .ToList();
+                }
+
                 Cars = new ObservableCollection<Car>(cars);
             }
         }

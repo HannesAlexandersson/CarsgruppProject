@@ -12,50 +12,61 @@
         <vm:CustomersViewModel />
     </Design.DataContext>
 
-    <StackPanel Margin="20" Spacing="10">
+    <Grid RowDefinitions="Auto,*">
+        <StackPanel>
+            <TextBlock Grid.Row="0"
+                       Classes="pageTitle"
+                       Text="{Binding PageTitle}"
+                       Margin="0 15 0 0" />
+            <TextBox Text="{Binding SearchValue}"
+                     PlaceholderText="Sök efter kund"
+                     HorizontalAlignment="Left"
+                     Width="600"
+                     Padding="10"
+                     FontSize="20"
+                     FontWeight="SemiBold">
+                <TextBox.KeyBindings>
+                    <KeyBinding Command="{Binding SearchCommand}"
+                                Gesture="Enter" />
+                </TextBox.KeyBindings>
+            </TextBox>
+        </StackPanel>
+        <Grid Grid.Row="1">
 
-        <!-- Page title -->
-        <TextBlock Classes="pageTitle"
-                   Text="{Binding PageTitle}" />
+            <ScrollViewer HorizontalScrollBarVisibility="Auto"
+                          VerticalScrollBarVisibility="Auto">
 
-        <!-- Customer table -->
-        <ScrollViewer HorizontalScrollBarVisibility="Auto"
-                      VerticalScrollBarVisibility="Disabled">
+                <StackPanel Margin="20"
+                            Spacing="10"
+                            MinWidth="1000">
 
-            <StackPanel Width="1000">
+                    <Border BorderBrush="White"
+                            BorderThickness="0 0 0 1"
+                            Padding="0 20 0 10">
 
-                <!-- Table headers -->
-                <Border BorderBrush="White"
-                        BorderThickness="0 0 0 1"
-                        Padding="0 20 0 10">
+                        <Grid ColumnDefinitions="250,250,500,50,50">
 
-                    <Grid ColumnDefinitions="250,250,500,*,*">
+                            <TextBlock Grid.Column="0"
+                                       Text="Förnamn"
+                                       FontWeight="Bold"
+                                       FontSize="16" />
 
-                        <TextBlock Grid.Column="0"
-                                   Text="Förnamn"
-                                   FontWeight="Bold"
-                                   FontSize="16"/>
+                            <TextBlock Grid.Column="1"
+                                       Text="Efternamn"
+                                       FontWeight="Bold"
+                                       FontSize="16" />
 
-                        <TextBlock Grid.Column="1"
-                                   Text="Efternamn"
-                                   FontWeight="Bold"
-                                   FontSize="16"/>
+                            <TextBlock Grid.Column="2"
+                                       Text="E-post"
+                                       FontWeight="Bold"
+                                       FontSize="16"
+                                       HorizontalAlignment="Right" />
 
-                        <TextBlock Grid.Column="2"
-                                   Text="E-post"
-                                   FontWeight="Bold"
-                                   FontSize="16"
-                                   HorizontalAlignment="Right"
-                                   />
-                        <Label Grid.Column="3" HorizontalAlignment="Center"  />
-                        <Label Grid.Column="4" HorizontalAlignment="Center"  />
-                    </Grid>
-                </Border>
+                            <Label Grid.Column="3" />
+                            <Label Grid.Column="4" />
 
-                <!-- Customer rows -->
-                <ScrollViewer Height="500"
-                              VerticalScrollBarVisibility="Auto"
-                              HorizontalScrollBarVisibility="Disabled">
+                        </Grid>
+                    </Border>
 
                     <ItemsControl ItemsSource="{Binding Customers}"
                                   Margin="0 10 0 0">
@@ -67,33 +78,32 @@
                                         BorderThickness="0 0 0 1"
                                         Padding="5 12">
 
-                                    <Grid ColumnDefinitions="250,250,500,*,*">
+                                    <Grid ColumnDefinitions="250,250,500,50,50">
 
                                         <TextBlock Grid.Column="0"
                                                    Text="{Binding FirstName}"
-                                                   FontSize="15"/>
+                                                   FontSize="15" />
 
                                         <TextBlock Grid.Column="1"
                                                    Text="{Binding LastName}"
-                                                   FontSize="15"/>
+                                                   FontSize="15" />
 
                                         <TextBlock Grid.Column="2"
                                                    Text="{Binding Email}"
-                                                   FontSize="15"/>
+                                                   FontSize="15" />
+
                                         <Button Grid.Column="3"
                                                 Classes="icon-edit"
                                                 Command="{Binding $parent[UserControl].DataContext.EditCommand}"
                                                 CommandParameter="{Binding Id}"
-                                                HorizontalAlignment="Center" />
+                                                />
 
                                         <Button Grid.Column="4"
                                                 Classes="icon-delete"
-                                                HorizontalAlignment="Center"
                                                 Command="{Binding $parent[UserControl].DataContext.DeleteCommand}"
-                                                CommandParameter="{Binding Id}"
-                                                />
-                                    </Grid>
+                                                CommandParameter="{Binding Id}" />
 
+                                    </Grid>
                                 </Border>
 
                             </DataTemplate>
@@ -101,11 +111,57 @@
 
                     </ItemsControl>
 
-                </ScrollViewer>
+                </StackPanel>
+            </ScrollViewer>
 
-            </StackPanel>
-        </ScrollViewer>
 
-    </StackPanel>
+            <ProgressBar IsIndeterminate="True"
+                         Height="4"
+                         VerticalAlignment="Top"
+                         IsVisible="{Binding $parent[Window].((vm:MainViewModel)DataContext).IsBusy}" />
+
+        </Grid>
+
+
+        <Popup IsOpen="{Binding ShowDialog}"
+               Placement="Center">
+
+            <Border Padding="30"
+                    Background="{DynamicResource WarningPopUpGradient}"
+                    BorderBrush="{DynamicResource White-100}"
+                    BorderThickness="2"
+                    CornerRadius="30">
+
+                <StackPanel>
+
+                    <StackPanel Spacing="20">
+
+                        <TextBlock Padding="20"
+                                   Text="Är du säker på att du vill ta bort den här kunden?"
+                                   Foreground="{DynamicResource danger}"
+                                   FontSize="30" />
+
+                    </StackPanel>
+
+                    <StackPanel Spacing="20"
+                                Orientation="Horizontal"
+                                HorizontalAlignment="Center">
+
+                        <Button Classes="Warning"
+                                Content="Avbryt"
+                                Command="{Binding CancelCommand}" />
+
+                        <Button Classes="Warning"
+                                Content="OK"
+                                Command="{Binding ConfirmCommand}" />
+
+                    </StackPanel>
+
+                </StackPanel>
+
+            </Border>
+        </Popup>
+
+    </Grid>
 
 </UserControl>

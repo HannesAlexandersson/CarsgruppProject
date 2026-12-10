@@ -1,11 +1,13 @@
 
 using System;
 using System.Collections.ObjectModel;
+using System.Linq;
 using System.Threading.Tasks;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Core.Entities;
 using Core.Interfaces;
+using Core.Specifications;
 
 namespace Client.ViewModels;
 
@@ -15,7 +17,7 @@ public partial class CustomersViewModel : ViewModelBase
     private readonly MainViewModel? _mainWindowViewModel;
 
 
-    private string _customerId = string.Empty;
+    private int _customerId;
 
     [ObservableProperty]
     public partial bool ShowDialog { get; set; }
@@ -52,18 +54,17 @@ public partial class CustomersViewModel : ViewModelBase
     }
 
     [RelayCommand]
-    private async Task Delete(string id)
+    private async Task Delete(int id)
     {
         try
         {
             _customerId = id;
             _mainWindowViewModel!.IsBusy = true;
             ShowDialog = true;
-            // TODO add delete logic IE delete from db
         }
         catch (Exception ex)
         {
-            Console.Write(ex.Message);
+            Console.WriteLine(ex.Message);
         }
     }
 
@@ -71,7 +72,33 @@ public partial class CustomersViewModel : ViewModelBase
     private async Task Confirm()
     {
         ShowDialog = false;
-        _mainWindowViewModel!.IsBusy = false;
+
+        try
+        {
+            _mainWindowViewModel!.IsBusy = true;
+
+            var customers = await _customerRepo!.ListAsync(new CustomerSpecification());
+
+            var customer = customers.FirstOrDefault(c => c.Id == _customerId);
+
+            if (customer is not null)
+            {
+                customer.Addresses.Clear();
+
+                _customerRepo.Delete(customer);
+                await _customerRepo!.SaveAllAsync();
+
+                await LoadCustomers();
+            }
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine(ex.ToString());
+        }
+        finally
+        {
+            _mainWindowViewModel!.IsBusy = false;
+        }
     }
 
     [RelayCommand]
@@ -83,17 +110,9 @@ public partial class CustomersViewModel : ViewModelBase
     }
 
     [RelayCommand]
-    private async Task Edit(int id)
+    private void Edit(int id)
     {
-        var customer = await _customerRepo!.FindByIdAsync(id);
-        if (customer is not null)
-        {
-            Console.WriteLine(customer.FirstName + customer.LastName); // TODO Add view singular view for cars
-        }
-        else
-        {
-            Console.WriteLine("Hittade inget!!!");
-        }
+        _mainWindowViewModel!.GoToCustomerDetailsCommand.Execute(id);
     }
 
     private async void Init()
@@ -111,13 +130,26 @@ public partial class CustomersViewModel : ViewModelBase
             {
                 var customers = await _customerRepo.ListAllAsync();
 
-                Customers = new ObservableCollection<Customer>(customers);
+                if (!string.IsNullOrWhiteSpace(SearchValue))
+                {
+                    customers = customers
+                        .Where(c =>
+                            c.FirstName.Contains(SearchValue, StringComparison.OrdinalIgnoreCase) ||
+                            c.LastName.Contains(SearchValue, StringComparison.OrdinalIgnoreCase) ||
+                            c.Email.Contains(SearchValue, StringComparison.OrdinalIgnoreCase) ||
+                            (c.Phone != null &&
+                             c.Phone.Contains(SearchValue, StringComparison.OrdinalIgnoreCase)))
+                        .ToList();
+                }
 
+                Customers = new ObservableCollection<Customer>(customers);
             }
         }
         catch (Exception ex)
         {
-            Console.WriteLine(ex.Message);
+            Console.WriteLine(ex.ToString());
+            Console.WriteLine("INNER EXCEPTION:");
+            Console.WriteLine(ex.InnerException?.ToString());
         }
         finally
         {
