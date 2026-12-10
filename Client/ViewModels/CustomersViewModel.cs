@@ -76,6 +76,12 @@ public partial class CustomersViewModel : ViewModelBase
         try
         {
             _mainWindowViewModel!.IsBusy = true;
+            //TODO uncomment this when DTO' exists
+            /*   var entities = await _customerRepo.ListAsync(new CustomerSpecification());
+
+              Customers = new ObservableCollection<CustomerListDto>(
+                  entities.Select(c => c.MapTo()).ToList()
+                  ); */
 
             var customers = await _customerRepo!.ListAsync(new CustomerSpecification());
 
