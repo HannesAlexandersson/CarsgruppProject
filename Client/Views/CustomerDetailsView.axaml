@@ -135,6 +135,62 @@
                 </DataTemplate>
               </ItemsControl.ItemTemplate>
             </ItemsControl>
+            <TextBlock Text="Köp- och säljhistorik"
+                       FontSize="18"
+                       FontWeight="Bold"
+                       Margin="0 25 0 10" />
+
+            <TextBlock Text="Det finns inga registrerade köp eller försäljningar för kunden."
+                       IsVisible="{Binding !HasTransactions}"
+                       Opacity="0.7"
+                       Margin="0 5 0 15" />
+
+            <Grid ColumnDefinitions="120,150,*,130"
+                  ColumnSpacing="15"
+                  IsVisible="{Binding HasTransactions}">
+
+              <TextBlock Grid.Column="0"
+                         Text="Datum"
+                         FontWeight="Bold" />
+
+              <TextBlock Grid.Column="1"
+                         Text="Händelse"
+                         FontWeight="Bold" />
+
+              <TextBlock Grid.Column="2"
+                         Text="Bil"
+                         FontWeight="Bold" />
+
+              <TextBlock Grid.Column="3"
+                         Text="Pris"
+                         FontWeight="Bold" />
+
+            </Grid>
+
+            <ItemsControl ItemsSource="{Binding Transactions}"
+                          IsVisible="{Binding HasTransactions}">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                  <Grid ColumnDefinitions="120,150,*,130"
+                        ColumnSpacing="15"
+                        Margin="0 5">
+
+                    <TextBlock Grid.Column="0"
+                               Text="{Binding Date}" />
+
+                    <TextBlock Grid.Column="1"
+                               Text="{Binding Transaction}" />
+
+                    <TextBlock Grid.Column="2"
+                               Text="{Binding Car}" />
+
+                    <TextBlock Grid.Column="3"
+                               Text="{Binding Price}" />
+
+                  </Grid>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
 
             <StackPanel Orientation="Horizontal"
                         Spacing="20"
