@@ -14,7 +14,7 @@ Ok för att ni ska kunna utveckla lokalt behövr ni kunna koppla upp er mot en d
 Klicka på postgres localhost:
 <img width="735" height="160" alt="pg" src="https://github.com/user-attachments/assets/5025074f-358b-4818-bbaf-ccae0b96b367" />
 
-sedan välj localhost
+sedan välj localhost OBS om ni valde något annat namn för databas connectionen när vi satte upp den med Michael så kommer det namnet stå här istället för localhost
 <img width="816" height="242" alt="Skärmbild 2026-12-09 132438" src="https://github.com/user-attachments/assets/228b12ae-533e-4d13-93e1-bdad74c29f84" />
 
 Sedan välj den nya carsdb:
